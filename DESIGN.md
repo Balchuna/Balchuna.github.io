@@ -55,6 +55,22 @@ colors:
   ocre-escuro: "#B07F10"
   ocre-ink-escuro: "#E3B24A"
 typography:
+  # Relevo is the personal portfolio. The BI reference below applies to technical.html.
+  portfolio-display:
+    fontFamily: "Bricolage, sans-serif"
+    fontSize: "48px"
+    fontWeight: 650
+    lineHeight: 1.03
+  portfolio-body:
+    fontFamily: "DM, sans-serif"
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1.55
+  portfolio-caption:
+    fontFamily: "Consolas, monospace"
+    fontSize: "12px"
+    fontWeight: 500
+    lineHeight: 1.5
   pagina:
     fontFamily: "Segoe UI, -apple-system, BlinkMacSystemFont, Noto Sans, Roboto, Helvetica Neue, sans-serif"
     fontSize: "20px"

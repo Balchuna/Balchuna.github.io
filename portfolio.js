@@ -60,6 +60,7 @@ const projects=[
    stack:'Python · C# · MCP',tone:'#e9c9af',diagram:['MCP Server','Prompt → Python → C# → Map'],links:[[tr('Vídeo de 68 s','68s demo'),'https://drive.google.com/file/d/1XWy5Qg8_aGuIpLukzWZnooe488D5ud2G/view'],[details,tech('#dungeon-alchemist-mcp')]]}
 ];
 const dialog=$('dialog');
+const enlargedImage=new Image();
 const cards=projects.map((p,i)=>{
   const card=document.createElement('article');
   card.id=p.id;
@@ -69,9 +70,9 @@ const cards=projects.map((p,i)=>{
   card.style.setProperty('--tone',p.tone);
   card.innerHTML=preview+`<div class="meta"><span>${p.area}</span><span>${p.stack}</span></div><h3>${p.title}</h3><p>${p.copy}</p><div class="links">${p.links.map(([name,url])=>`<a href="${url}">${name} ↗</a>`).join('')}</div>`;
   if(p.img)card.querySelector('button').onclick=()=>{
-    const image=dialog.querySelector('img');
+    const image=enlargedImage;
     image.alt=p.title;image.src=card.querySelector('img').src;
-    dialog.setAttribute('aria-label',p.title);dialog.showModal();dialog.scrollTop=0;
+    dialog.append(image);dialog.setAttribute('aria-label',p.title);dialog.showModal();dialog.scrollTop=0;
   };
   $('#projects-grid').append(card);
   return card;

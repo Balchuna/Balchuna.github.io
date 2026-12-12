@@ -98,6 +98,7 @@
       gap: var(--e-2);
     }
 
+    body { --t-nota: 14px; }
     /* Padrão BI Segmented Control */
     .seg-group {
       display: inline-flex;
@@ -105,7 +106,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--raio-controle);
-      padding: 2px;
+      padding: 8px;
+      flex-wrap: wrap;
       gap: 2px;
     }
     .seg-btn {
@@ -637,6 +639,7 @@
     }
 
     .flagship-media {
+      padding: 12px;
       background: var(--surface-2);
       border-right: 1px solid var(--border);
       display: flex;
@@ -950,6 +953,9 @@
         grid-template-columns: 1fr;
       }
     }
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+    }
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .container { padding: 0 var(--e-4); }
@@ -967,7 +973,7 @@
     }
     @media (max-width: 440px) {
       .hero-facts { grid-template-columns: 1fr; gap: var(--e-2); }
-      .nav-inner { min-height: 52px; }
+      .nav-inner { min-height: 52px; flex-wrap: wrap; padding-block: 8px; gap: 6px; }
       .seg-btn { padding: 0 8px; }
     }
   </style>
