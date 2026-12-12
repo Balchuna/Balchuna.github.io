@@ -1,0 +1,131 @@
+const $=s=>document.querySelector(s);
+const tr=(pt,eng)=>en?eng:pt;
+if(en){
+  document.title='Rafael Balchuna — Data Analyst · São Paulo';
+  $('meta[name=description]').content='Data analytics, process automation and web development by Rafael Balchuna. Explore SQL, Power BI and Python projects.';
+  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
+  document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label));
+  $('#query').placeholder='Search projects or technologies';
+}
+const tech=hash=>'technical.html'+(en?'?lang=en':'')+hash;
+$('#verificacao').href=tech('#verificacao');
+const dark=()=>document.documentElement.dataset.theme==='dark';
+function paint(){
+  $('#theme').setAttribute('aria-pressed',String(dark()));
+  drawTerrain($('canvas'),dark());
+}
+paint();
+$('#theme').onclick=()=>{
+  const value=dark()?'light':'dark';
+  document.documentElement.dataset.theme=value;
+  try{localStorage.setItem('balchuna_theme',value)}catch{}
+  if(params.has('theme')||params.has('tema')){
+    params.delete('tema');params.set('theme',value);
+    history.replaceState(null,'','?'+params+location.hash);
+  }
+  paint();
+};
+const repo='https://github.com/Balchuna/';
+const panel=tr('Abrir painel','Live dashboard');
+const source=tr('Código','Source');
+const demo=tr('Ver site','Visit site');
+const details=tr('Arquitetura','Architecture');
+const projects=[
+  {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist e o custo do atraso','Olist and the cost of late delivery'),
+   copy:tr('Em uma base de 99.441 pedidos, as entregas no prazo receberam nota média de 4,29/5. Nas atrasadas, a média foi 2,27. Comparei regiões e conferi os indicadores em SQL.','Across a dataset of 99,441 orders, on-time deliveries averaged 4.29/5 against 2.27 for late deliveries. I compared regions and checked the metrics in SQL.'),
+   stack:'Power BI · SQL · Python',img:'painel-ecommerce.png',tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[source,repo+'painel-ecommerce-macro-br']]},
+  {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
+   copy:tr('Quais habilidades aparecem nas vagas de entrada? O radar consulta três plataformas de recrutamento em 31 empresas e compara os requisitos por nível de experiência.','Which skills appear in entry-level roles? This weekly pipeline checks jobs at 31 companies across three recruiting platforms and compares requirements by experience level.'),
+   stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[panel,'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
+  {id:'idea-sst',cat:'auto',area:tr('Projeto profissional','Client work'),title:'IDEA Central',
+   copy:tr('Para uma construtora, criei um sistema que valida dados de planilhas antes de gerar certificados e fichas de EPI. A verificação inicial bloqueou 12 de 172 cadastros para revisão.','I built a tool for a construction company to check spreadsheet records before generating safety documents. The first validation flagged 12 of 172 records for review.'),
+   stack:'Python · SQLite · Node.js',tone:'#d3d4b9',diagram:['IDEA Central','Excel → Python → SQLite → PDF'],links:[[details,tech('#idea-sst')]]},
+  {id:'hope-alivios',cat:'web',area:tr('Saúde','Healthcare'),title:'Hope Fisioterapia',
+   copy:tr('Organizei os tratamentos, as informações de atendimento e o caminho até o agendamento em um site pensado para quem busca fisioterapia pelo celular.','A mobile-friendly physiotherapy site where visitors can compare treatments, find practice information and request an appointment.'),
+   stack:'Next.js · TypeScript',img:'hope.jpg',tone:'#dad3c9',links:[[demo,'https://hopefisioterapia.netlify.app/']]},
+  {id:'painel-sst',cat:'data',area:tr('Operações','Operations'),title:tr('Certificações de segurança','Safety certifications'),
+   copy:tr('Com dados sintéticos de 150 funcionários, modelei o controle de treinamentos para distinguir registros ausentes, prazos vencidos e vencimentos nos próximos 30, 60 e 90 dias.','Using synthetic records for 150 employees, I built a dashboard to distinguish missing training records, overdue renewals and items due in 30, 60 and 90 days.'),
+   stack:'Power BI · DAX · SQL',img:'painel-sst.png',tone:'#ccdaca',links:[[source,repo+'painel-certificacoes-sst']]},
+  {id:'estresse-jss',cat:'data',area:'People Analytics',title:tr('Estresse no trabalho','Workplace stress'),
+   copy:tr('Usei respostas sintéticas de 130 pessoas para comparar duas unidades com a Job Stress Scale. Agrupei setores pequenos para reduzir o risco de identificação.','I compared two sites using 130 synthetic Job Stress Scale responses, pooling small departments to limit identification risks.'),
+   stack:'Python · pandas · SciPy',img:'jss.png',tone:'#d5cfdf',links:[[source,repo+'estresse-trabalho-jss']]},
+  {id:'eva-flights',cat:'web',area:tr('Viagens','Travel'),title:'Eva Flights',
+   copy:tr('Um buscador local de passagens que reúne quatro fontes e mostra a idade das tarifas quando disponível. A demonstração funciona sem chaves de API.','A local flight search tool combining four sources and showing the age of fares when available. The demo works without API keys.'),
+   stack:'React · Node.js · APIs',img:'eva.png',tone:'#c8d8e0',links:[[source,repo+'eva-flights']]},
+  {id:'wilton-bjj',cat:'web',area:tr('Esportes','Sports'),title:'Wilton BJJ',
+   copy:tr('Uma página bilíngue apresenta a trajetória de um professor de jiu-jítsu e facilita o contato de alunos interessados em aulas.','A bilingual website that introduces a jiu-jitsu instructor and helps prospective students get in touch about classes.'),
+   stack:'Web · PT / EN',img:'wilton.png',tone:'#cfcabc',links:[[demo,'https://portfolio-wilton.netlify.app/']]},
+  {id:'dungeon-alchemist-mcp',cat:'auto',area:tr('Ferramentas','Tooling'),title:'Dungeon Alchemist MCP',
+   copy:tr('Integrei comandos em linguagem natural a um editor de mapas. O sistema relê o arquivo depois de salvar e verifica se a cena corresponde ao pedido.','I connected natural-language commands to a map editor. After saving, the tool reads the file back and checks the scene against the request.'),
+   stack:'Python · C# · MCP',tone:'#e9c9af',diagram:['MCP Server','Prompt → Python → C# → Map'],links:[[tr('Vídeo de 68 s','68s demo'),'https://drive.google.com/file/d/1XWy5Qg8_aGuIpLukzWZnooe488D5ud2G/view'],[details,tech('#dungeon-alchemist-mcp')]]}
+];
+const dialog=$('dialog');
+const cards=projects.map((p,i)=>{
+  const card=document.createElement('article');
+  card.id=p.id;
+  const preview=p.img?
+    `<button class="art" aria-label="${tr('Ampliar','Enlarge')} ${p.title}"><img src="assets/img/${p.img}" alt="${p.title}" loading="lazy"><span class="zoom" aria-hidden="true">⤢</span></button>`:
+    `<div class="art"><div class="diagram"><i>RB / 0${i+1}</i><br><strong>${p.diagram[0]}</strong><br>${p.diagram[1]}</div></div>`;
+  card.style.setProperty('--tone',p.tone);
+  card.innerHTML=preview+`<div class="meta"><span>${p.area}</span><span>${p.stack}</span></div><h3>${p.title}</h3><p>${p.copy}</p><div class="links">${p.links.map(([name,url])=>`<a href="${url}">${name} ↗</a>`).join('')}</div>`;
+  if(p.img)card.querySelector('button').onclick=()=>{
+    const image=dialog.querySelector('img');
+    image.alt=p.title;image.src=card.querySelector('img').src;
+    dialog.setAttribute('aria-label',p.title);dialog.showModal();dialog.scrollTop=0;
+  };
+  $('#projects-grid').append(card);
+  return card;
+});
+dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()};
+let filter='all',expanded=false;
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function render(){
+  const query=normalize($('#query').value.trim());
+  let count=0;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)));
+  cards.forEach((el,i)=>{
+    const match=(filter==='all'||projects[i].cat===filter)&&normalize(el.textContent).includes(query);
+    if(match)count++;
+    el.hidden=!match||(!expanded&&!query&&filter==='all'&&i>=4);
+  });
+  $('#empty').hidden=count!==0;
+  $('#more').hidden=count<=4||!!query;
+  $('#more').textContent=expanded?tr('Mostrar menos ↑','Show less ↑'):tr('Mostrar os 9 projetos ↓','Show all 9 projects ↓');
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+$('#more').onclick=()=>{expanded=!expanded;render();if(!expanded)$('#projetos').scrollIntoView()};
+$('#query').oninput=render;
+$('#search').onclick=()=>{
+  const field=$('#query');field.hidden=!field.hidden;
+  $('#search').setAttribute('aria-expanded',String(!field.hidden));
+  if(field.hidden){field.value='';render()}else field.focus();
+};
+function deepLink(){
+  const i=projects.findIndex(p=>'#'+p.id===location.hash);
+  if(i>=0){
+    expanded=true;filter='all';$('#query').value='';render();cards[i].scrollIntoView();
+  }
+}
+render();deepLink();
+window.addEventListener('hashchange',deepLink);
+function languageLinks(){
+  document.querySelectorAll('.lang a').forEach(a=>{
+    const url=new URL(location.href);
+    const code=a.lang.slice(0,2);
+    url.searchParams.set('lang',code);
+    a.href=url.href;
+    if(code===(en?'en':'pt'))a.setAttribute('aria-current','page');
+  });
+}
+languageLinks();window.addEventListener('hashchange',languageLinks);
+$('#theme').addEventListener('click',languageLinks);
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('.mail').textContent);
+    $('#copy').textContent=tr('Copiado!','Copied!');
+    setTimeout(()=>$('#copy').textContent=tr('Copiar e-mail','Copy email'),2200);
+  }catch{
+    window.getSelection().selectAllChildren($('.mail'));
+    $('#copy').textContent=tr('Selecione e copie','Select and copy');
+  }
+};
