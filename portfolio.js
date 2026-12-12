@@ -33,10 +33,10 @@ const details=tr('Arquitetura','Architecture');
 const projects=[
   {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist e o custo do atraso','Olist and the cost of late delivery'),
    copy:tr('Em uma base de 99.441 pedidos, as entregas no prazo receberam nota média de 4,29/5. Nas atrasadas, a média foi 2,27. Comparei regiões e conferi os indicadores em SQL.','Across a dataset of 99,441 orders, on-time deliveries averaged 4.29/5 against 2.27 for late deliveries. I compared regions and checked the metrics in SQL.'),
-   stack:'Power BI · SQL · Python',img:'painel-ecommerce.png',tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[source,repo+'painel-ecommerce-macro-br']]},
+   stack:'Power BI · SQL · Python',img:tr('painel-ecommerce.png','olist-en.png'),tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[source,repo+'painel-ecommerce-macro-br']]},
   {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
-   copy:tr('Quais habilidades aparecem nas vagas de entrada? O radar consulta três plataformas de recrutamento em 31 empresas e compara os requisitos por nível de experiência.','Which skills appear in entry-level roles? This weekly pipeline checks jobs at 31 companies across three recruiting platforms and compares requirements by experience level.'),
-   stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[panel,'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
+   copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. O grupo de possíveis vagas de entrada inclui anúncios que omitem o nível no título.','I compare skills across 31 companies using three job boards. The broader entry-level group includes postings with no seniority in the title.'),
+   stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[tr('Abrir painel','Live dashboard (PT)'),'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
   {id:'idea-sst',cat:'auto',area:tr('Projeto profissional','Client work'),title:'IDEA Central',
    copy:tr('Para uma construtora, criei um sistema que valida dados de planilhas antes de gerar certificados e fichas de EPI. A verificação inicial bloqueou 12 de 172 cadastros para revisão.','I built a tool for a construction company to check spreadsheet records before generating safety documents. The first validation flagged 12 of 172 records for review.'),
    stack:'Python · SQLite · Node.js',tone:'#d3d4b9',diagram:['IDEA Central','Excel → Python → SQLite → PDF'],links:[[details,tech('#idea-sst')]]},
