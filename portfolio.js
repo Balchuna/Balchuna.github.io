@@ -34,15 +34,18 @@ const projects=[
   {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist e o custo do atraso','Olist and the cost of late delivery'),
    copy:tr('Em uma base de 99.441 pedidos, as entregas no prazo receberam nota média de 4,29/5. Nas atrasadas, a média foi 2,27. Comparei regiões e conferi os indicadores em SQL.','Across a dataset of 99,441 orders, on-time deliveries averaged 4.29/5 against 2.27 for late deliveries. I compared regions and checked the metrics in SQL.'),
    stack:'Power BI · SQL · Python',img:tr('painel-ecommerce.png','olist-en.png'),tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[tr('Prioridades','Priorities'),'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')+'#p5'],[source,repo+'painel-ecommerce-macro-br']]},
-  {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
-   copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. O grupo de possíveis vagas de entrada inclui anúncios que omitem o nível no título.','I compare skills across 31 companies using three job boards. The broader entry-level group includes postings with no seniority in the title.'),
-   stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[tr('Abrir painel','Live dashboard (PT)'),'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
+  {id:'sales-intelligence',cat:'data',area:tr('Vendas','Sales analytics'),title:'Sales Intelligence',
+   copy:tr('Qual canal de prospecção rende mais por hora? Criei um organizador de vendas que acompanha propostas, pagamentos e tempo de trabalho. A demonstração compara os primeiros 30 dias de cada empresa com dados fictícios.','Which sales channel brings in the most cash per hour? I built a tool to track quotes, payments and time. The demo uses synthetic data to compare the first 30 days after outreach.'),
+   stack:'Python · SQLite · SQL',img:'sales-intelligence.png',tone:'#e0e5dc',links:[[tr('Explorar painel','Dashboard (PT)'),'/sales-intelligence/'],[source,repo+'sales-intelligence']]},
   {id:'idea-sst',cat:'auto',area:tr('Projeto profissional','Client work'),title:'IDEA Central',
    copy:tr('Para uma construtora, criei um sistema que valida dados de planilhas antes de gerar certificados e fichas de EPI. A verificação inicial bloqueou 12 de 172 cadastros para revisão.','I built a tool for a construction company to check spreadsheet records before generating safety documents. The first validation flagged 12 of 172 records for review.'),
    stack:'Python · SQLite · Node.js',tone:'#d3d4b9',diagram:['IDEA Central','Excel → Python → SQLite → PDF'],links:[[details,tech('#idea-sst')]]},
   {id:'hope-alivios',cat:'web',area:tr('Saúde','Healthcare'),title:'Hope Fisioterapia',
    copy:tr('Organizei os tratamentos, as informações de atendimento e o caminho até o agendamento em um site pensado para quem busca fisioterapia pelo celular.','A mobile-friendly physiotherapy site where visitors can compare treatments, find practice information and request an appointment.'),
    stack:'Next.js · TypeScript',img:'hope.jpg',tone:'#dad3c9',links:[[demo,'https://hopefisioterapia.netlify.app/']]},
+  {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
+   copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. O grupo de possíveis vagas de entrada inclui anúncios que omitem o nível no título.','I compare skills across 31 companies using three job boards. The broader entry-level group includes postings with no seniority in the title.'),
+   stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[tr('Abrir painel','Live dashboard (PT)'),'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
   {id:'painel-sst',cat:'data',area:tr('Operações','Operations'),title:tr('Certificações de segurança','Safety certifications'),
    copy:tr('Com dados sintéticos de 150 funcionários, modelei o controle de treinamentos para distinguir registros ausentes, prazos vencidos e vencimentos nos próximos 30, 60 e 90 dias.','Using synthetic records for 150 employees, I built a dashboard to distinguish missing training records, overdue renewals and items due in 30, 60 and 90 days.'),
    stack:'Power BI · DAX · SQL',img:'painel-sst.png',tone:'#ccdaca',links:[[tr('Abrir painel','Dashboard (PT)'),'/sst/'],[source,repo+'painel-certificacoes-sst']]},
@@ -66,7 +69,7 @@ const cards=projects.map((p,i)=>{
   card.id=p.id;
   const preview=p.img?
     `<button class="art" aria-label="${tr('Ampliar','Enlarge')} ${p.title}"><img src="assets/img/${p.img}" alt="${p.title}" loading="lazy"><span class="zoom" aria-hidden="true">⤢</span></button>`:
-    `<div class="art"><div class="diagram"><i>RB / 0${i+1}</i><br><strong>${p.diagram[0]}</strong><br>${p.diagram[1]}</div></div>`;
+    `<div class="art"><div class="diagram"><i>RB / ${String(i+1).padStart(2,'0')}</i><br><strong>${p.diagram[0]}</strong><br>${p.diagram[1]}</div></div>`;
   card.style.setProperty('--tone',p.tone);
   card.innerHTML=preview+`<div class="meta"><span>${p.area}</span><span>${p.stack}</span></div><h3>${p.title}</h3><p>${p.copy}</p><div class="links">${p.links.map(([name,url])=>`<a href="${url}">${name} ↗</a>`).join('')}</div>`;
   if(p.img)card.querySelector('button').onclick=()=>{
@@ -90,8 +93,8 @@ function render(){
     el.hidden=!match||(!expanded&&!query&&filter==='all'&&i>=4);
   });
   $('#empty').hidden=count!==0;
-  $('#more').hidden=count<=4||!!query;
-  $('#more').textContent=expanded?tr('Mostrar menos ↑','Show less ↑'):tr('Mostrar os 9 projetos ↓','Show all 9 projects ↓');
+  $('#more').hidden=count<=4||!!query||filter!=='all';
+  $('#more').textContent=expanded?tr('Mostrar menos ↑','Show less ↑'):tr('Mostrar os '+projects.length+' projetos ↓','Show all '+projects.length+' projects ↓');
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
 $('#more').onclick=()=>{expanded=!expanded;render();if(!expanded)$('#projetos').scrollIntoView()};
