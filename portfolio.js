@@ -31,7 +31,7 @@ const source=tr('Código','Source');
 const demo=tr('Ver site','Visit site');
 const details=tr('Arquitetura','Architecture');
 const projects=[
-  {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist e o custo do atraso','Olist and the cost of late delivery'),
+  {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist: atraso e avaliação','Olist: late delivery and ratings'),
    copy:tr('Em uma base de 99.441 pedidos, as entregas no prazo receberam nota média de 4,29/5. Nas atrasadas, a média foi 2,27. Comparei regiões e conferi os indicadores em SQL.','Across a dataset of 99,441 orders, on-time deliveries averaged 4.29/5 against 2.27 for late deliveries. I compared regions and checked the metrics in SQL.'),
    stack:'Power BI · SQL · Python',img:tr('painel-ecommerce.png','olist-en.png'),tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[tr('Prioridades','Priorities'),'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')+'#p5'],[source,repo+'painel-ecommerce-macro-br']]},
   {id:'sales-intelligence',cat:'data',area:tr('Vendas','Sales analytics'),title:'Sales Intelligence',
@@ -44,7 +44,7 @@ const projects=[
    copy:tr('Organizei os tratamentos, as informações de atendimento e o caminho até o agendamento em um site pensado para quem busca fisioterapia pelo celular.','A mobile-friendly physiotherapy site where visitors can compare treatments, find practice information and request an appointment.'),
    stack:'Next.js · TypeScript',img:'hope.jpg',tone:'#dad3c9',links:[[demo,'https://hopefisioterapia.netlify.app/']]},
   {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
-   copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. O grupo de possíveis vagas de entrada inclui anúncios que omitem o nível no título.','I compare skills across 31 companies using three job boards. The broader entry-level group includes postings with no seniority in the title.'),
+   copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. Um teste estatístico mostra que nenhuma habilidade separa com segurança as vagas de entrada das demais.','I compare skills across 31 companies using three job boards. A statistical test shows that no skill reliably separates entry-level postings from the rest.'),
    stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[tr('Abrir painel','Live dashboard (PT)'),'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
   {id:'painel-sst',cat:'data',area:tr('Operações','Operations'),title:tr('Certificações de segurança','Safety certifications'),
    copy:tr('Com dados sintéticos de 150 funcionários, modelei o controle de treinamentos para distinguir registros ausentes, prazos vencidos e vencimentos nos próximos 30, 60 e 90 dias.','Using synthetic records for 150 employees, I built a dashboard to distinguish missing training records, overdue renewals and items due in 30, 60 and 90 days.'),

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rafael Balchuna · Caderno técnico / Technical notes</title>
-  <meta name="description" content="Portfólio técnico de Rafael Balchuna: análise de dados, SQL, Python, Power BI, automação de processos, APIs REST e Next.js/TypeScript. 959 testes automatizados." />
+  <meta name="description" content="Portfólio técnico de Rafael Balchuna: análise de dados, SQL, Python, Power BI, automação de processos, APIs REST e Next.js/TypeScript. 698 testes automatizados em código aberto." />
   <link rel="stylesheet" href="marca/tokens.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1053,9 +1053,9 @@
 
           <div class="hero-facts">
             <div>
-              <div class="fact-val num">959</div>
-              <div class="fact-label pt">testes automatizados (658 CI públicos e 301 cliente)</div>
-              <div class="fact-label en">automated tests (658 public CI and 301 client)</div>
+              <div class="fact-val num">698</div>
+              <div class="fact-label pt">testes em código aberto (582 rodam no CI a cada envio)</div>
+              <div class="fact-label en">open-source tests (582 run in CI on every push)</div>
             </div>
             <div>
               <div class="fact-val num">107</div>
@@ -1263,43 +1263,43 @@
             </div>
           </div>
 
-          <div class="bar-list" id="test-bar-list" role="group" aria-label="Distribuição dos 959 testes automatizados">
-            <button type="button" class="bar-row" data-bar-id="idea-sst" data-count="301" aria-pressed="false">
-              <span class="bar-name">IDEA Central (SST · privado)</span>
-              <span class="bar-track"><span class="bar-fill" style="width:100%;"></span></span>
-              <span class="bar-val num">301</span>
-            </button>
-            <button type="button" class="bar-row" data-bar-id="painel-sst" data-count="297" aria-pressed="false">
+          <div class="bar-list" id="test-bar-list" role="group" aria-label="Distribuição dos 698 testes em código aberto">
+            <button type="button" class="bar-row" data-bar-id="painel-sst" data-count="307" aria-pressed="false">
               <span class="bar-name">Painel de Certificações SST</span>
-              <span class="bar-track"><span class="bar-fill" style="width:98.7%;"></span></span>
-              <span class="bar-val num">297</span>
+              <span class="bar-track"><span class="bar-fill" style="width:100.0%;"></span></span>
+              <span class="bar-val num">307</span>
             </button>
-            <button type="button" class="bar-row" data-bar-id="eva-flights" data-count="118" aria-pressed="false">
+            <button type="button" class="bar-row" data-bar-id="eva-flights" data-count="132" aria-pressed="false">
               <span class="bar-name">Eva Flights (Node.js / APIs)</span>
-              <span class="bar-track"><span class="bar-fill" style="width:39.2%;"></span></span>
-              <span class="bar-val num">118</span>
+              <span class="bar-track"><span class="bar-fill" style="width:43.0%;"></span></span>
+              <span class="bar-val num">132</span>
             </button>
-            <button type="button" class="bar-row" data-bar-id="radar-vagas" data-count="101" aria-pressed="false">
+            <button type="button" class="bar-row" data-bar-id="radar-vagas" data-count="107" aria-pressed="false">
               <span class="bar-name">Radar de Vagas de Dados e TI</span>
-              <span class="bar-track"><span class="bar-fill" style="width:33.6%;"></span></span>
-              <span class="bar-val num">101</span>
+              <span class="bar-track"><span class="bar-fill" style="width:34.9%;"></span></span>
+              <span class="bar-val num">107</span>
             </button>
-            <button type="button" class="bar-row" data-bar-id="ecommerce" data-count="88" aria-pressed="false">
+            <button type="button" class="bar-row" data-bar-id="ecommerce" data-count="89" aria-pressed="false">
               <span class="bar-name">E-Commerce e Macro BI (Olist)</span>
-              <span class="bar-track"><span class="bar-fill" style="width:29.2%;"></span></span>
-              <span class="bar-val num">88</span>
+              <span class="bar-track"><span class="bar-fill" style="width:29.0%;"></span></span>
+              <span class="bar-val num">89</span>
             </button>
-            <button type="button" class="bar-row" data-bar-id="estresse-jss" data-count="54" aria-pressed="false">
+            <button type="button" class="bar-row" data-bar-id="estresse-jss" data-count="55" aria-pressed="false">
               <span class="bar-name">Job Stress Scale (LGPD)</span>
               <span class="bar-track"><span class="bar-fill" style="width:17.9%;"></span></span>
-              <span class="bar-val num">54</span>
+              <span class="bar-val num">55</span>
             </button>
+            <a class="bar-row" href="https://github.com/Balchuna/sales-intelligence" style="text-decoration:none;color:inherit;">
+              <span class="bar-name">Sales Intelligence</span>
+              <span class="bar-track"><span class="bar-fill" style="width:2.6%;"></span></span>
+              <span class="bar-val num">8</span>
+            </a>
           </div>
 
           <div class="chart-foot">
-            <span class="pt">Fonte: contagem verificada nas suítes pytest, node:test e Playwright (5 repositórios públicos com GitHub Actions + 1 sistema comercial)</span>
-            <span class="en">Source: verified counts across pytest, node:test, and Playwright suites (5 public GitHub Actions repos + 1 commercial system)</span>
-            <span class="num">Total: 959</span>
+            <span class="pt">Fonte: registros do GitHub Actions em 25/12/2026. 116 testes pedem Excel ou Power BI Desktop e só rodam em um Windows com os programas. O sistema da IDEA tem outros 301, em código privado</span>
+            <span class="en">Source: GitHub Actions logs, 25 Dec 2026. 116 tests need Excel or Power BI Desktop and only run on a Windows machine with them. The IDEA system has another 301, in private code</span>
+            <span class="num">Total: 698</span>
           </div>
         </div>
       </div>
@@ -1352,7 +1352,7 @@
               <div class="meta-row">
                 <span class="chip chip-accent"><span class="pt">Projeto principal 1</span><span class="en">Flagship 1</span></span>
                 <span class="chip"><span class="pt">Painel web ao vivo + PBIP</span><span class="en">Live web + Power BI PBIP</span></span>
-                <span class="chip num">88 pytest + CI</span>
+                <span class="chip num">89 pytest + CI</span>
                 <span class="chip"><span class="pt">Dados reais Olist + BCB/IBGE</span><span class="en">Real Olist + BCB/IBGE</span></span>
               </div>
               <h3 class="card-title">
@@ -1529,7 +1529,7 @@
             <div class="card-body">
               <div class="meta-row">
                 <span class="chip"><span class="pt">Ao vivo · Cron semanal</span><span class="en">Live · Weekly cron</span></span>
-                <span class="chip num">101 pytest + CI</span>
+                <span class="chip num">107 pytest + CI</span>
                 <span class="chip"><span class="pt">APIs públicas reais</span><span class="en">Real public APIs</span></span>
               </div>
               <h3 class="card-title"><span class="pt">Radar de Vagas de Dados e TI</span><span class="en">Tech and Data Job Market Radar</span></h3>
@@ -1561,7 +1561,7 @@
             </button>
             <div class="card-body">
               <div class="meta-row">
-                <span class="chip num">297 pytest + CI</span>
+                <span class="chip num">307 pytest + CI</span>
                 <span class="chip"><span class="pt">Dados sintéticos</span><span class="en">Synthetic dataset</span></span>
               </div>
               <h3 class="card-title"><span class="pt">Painel de Certificações SST (Power BI e gabarito SQL)</span><span class="en">OHS Certifications Dashboard (Power BI verified by SQL)</span></h3>
@@ -1589,7 +1589,7 @@
             </button>
             <div class="card-body">
               <div class="meta-row">
-                <span class="chip num">54 pytest + CI</span>
+                <span class="chip num">55 pytest + CI</span>
                 <span class="chip"><span class="pt">Psicologia e LGPD</span><span class="en">People analytics and privacy</span></span>
                 <span class="chip"><span class="pt">Dados sintéticos</span><span class="en">Synthetic dataset</span></span>
               </div>
@@ -1618,7 +1618,7 @@
             </button>
             <div class="card-body">
               <div class="meta-row">
-                <span class="chip num">118 node:test + CI</span>
+                <span class="chip num">132 node:test + CI</span>
                 <span class="chip"><span class="pt">Modo demo sem chaves</span><span class="en">Zero-key demo mode</span></span>
               </div>
               <h3 class="card-title"><span class="pt">Eva Flights: integração multiprovedor de APIs</span><span class="en">Eva Flights: multi-provider fare aggregator</span></h3>
@@ -1919,35 +1919,31 @@
 
       /* --- Data for Dynamic Finding Title on Test Bar Chart --- */
       const barMeta = {
-        'idea-sst': {
-          pt: 'IDEA Central concentra 301 testes pytest (31,4% da suíte) cobrindo 10 tabelas SQLite, validação de RH e emissão em lote',
-          en: 'IDEA Central holds 301 pytest tests (31.4% of the suite) covering 10 SQLite tables, HR validation, and batch PDF issuance'
-        },
         'painel-sst': {
-          pt: 'Painel de Certificações SST roda 297 testes pytest (31,0%) abrindo Excel e Power BI Desktop contra gabarito SQLite',
-          en: 'OHS Certifications Dashboard runs 297 pytest tests (31.0%) opening Excel and Power BI Desktop against a SQLite answer key'
+          pt: 'Painel de Certificações SST tem 307 testes pytest, 105 deles abrindo Excel e Power BI Desktop contra gabarito SQLite',
+          en: 'OHS Certifications Dashboard has 307 pytest tests, 105 of them opening Excel and Power BI Desktop against a SQLite answer key'
         },
         'eva-flights': {
-          pt: 'Eva Flights executa 118 testes node:test (12,3%) validando 4 APIs de passagens, trava de quota e timeout em Ubuntu e Windows',
-          en: 'Eva Flights runs 118 node:test checks (12.3%) verifying 4 flight APIs, monthly quota locks, and timeouts on Ubuntu and Windows'
+          pt: 'Eva Flights executa 132 testes node:test validando 4 APIs de passagens, trava de quota e timeout em Ubuntu e Windows',
+          en: 'Eva Flights runs 132 node:test checks verifying 4 flight APIs, monthly quota locks, and timeouts on Ubuntu and Windows'
         },
         'radar-vagas': {
-          pt: 'Radar de Vagas mantém 101 testes pytest (10,5%) auditando o ETL semanal (Greenhouse, Lever, Ashby) e 65 skills em SQL',
-          en: 'Job Market Radar maintains 101 pytest tests (10.5%) auditing weekly ATS ETL (Greenhouse, Lever, Ashby) and 65 SQL skills'
+          pt: 'Radar de Vagas mantém 107 testes pytest auditando o ETL semanal (Greenhouse, Lever, Ashby) e 65 skills em SQL',
+          en: 'Job Market Radar maintains 107 pytest tests auditing weekly ATS ETL (Greenhouse, Lever, Ashby) and 65 SQL skills'
         },
         'ecommerce': {
-          pt: 'E-Commerce e Macro BI reconcilia 88 testes pytest, TOM/ADOMD e Playwright (9,2%) entre 6 gabaritos SQL, 107 DAX e web',
-          en: 'E-Commerce and Macro BI reconciles 88 pytest, TOM/ADOMD, and Playwright tests (9.2%) across 6 SQL keys, 107 DAX, and web'
+          pt: 'E-Commerce e Macro BI usa 89 testes para comparar 6 gabaritos SQL, 107 DAX e web',
+          en: 'E-Commerce and Macro BI uses 89 tests to compare 6 SQL keys, 107 DAX, and web'
         },
         'estresse-jss': {
-          pt: 'Job Stress Scale aplica 54 testes pytest (5,6%) garantindo descarte de PII, k>=5 por setor, Cronbach e Mann-Whitney',
-          en: 'Job Stress Scale enforces 54 pytest tests (5.6%) verifying PII stripping, k>=5 grouping, Cronbach alpha, and Mann-Whitney U'
+          pt: 'Job Stress Scale aplica 55 testes pytest garantindo descarte de PII, k>=5 por setor, Cronbach e Mann-Whitney',
+          en: 'Job Stress Scale enforces 55 pytest tests verifying PII stripping, k>=5 grouping, Cronbach alpha, and Mann-Whitney U'
         }
       };
 
       const defaultFinding = {
-        pt: '959 testes automatizados cobrem 5 repositórios públicos com CI e 1 sistema comercial',
-        en: '959 automated tests cover 5 public CI repositories and 1 commercial system'
+        pt: '698 testes cobrem 6 repositórios públicos, e 582 rodam no GitHub a cada envio',
+        en: '698 tests cover 6 public repositories, and 582 run on GitHub on every push'
       };
 
       let activeIdeaStep = 0;
@@ -2051,7 +2047,7 @@
 
       /* --- Interactive Verification Bars (Cross-Highlight) --- */
       const barList = document.getElementById('test-bar-list');
-      const barRows = document.querySelectorAll('.bar-row');
+      const barRows = document.querySelectorAll('button.bar-row');
       const clearBarBtn = document.getElementById('clear-bar-btn');
       const jumpSelectedBtn = document.getElementById('jump-selected-btn');
 
