@@ -168,7 +168,7 @@ for (const t of D.types) {
 const em = (c, dia) => { let i = -1; while (i + 1 < X.length && X[i + 1] <= dia + 1e-9) i++; return i < 0 ? 1 - (1 - c[0]) * dia * 24 : c[i]; };   // na primeira hora, uma reta
 for (const t of D.types) t.vao = t.k ? t.c.reduce((s, v, i) => s + Math.max(0, v - t.k[i]) * (X[i] - (X[i - 1] || 0)), 0) / janela : -1;
 const pct = v => num(100 * v, v > 0 && v < .1 || v > .99 && v < 1 ? 1 : 0) + '%';
-const prazo = d => d < 1 / 24 ? T('menos de 1 hora', 'under 1 hour') : d < 1.5 ? num(d * 24, d * 24 < 10 ? 1 : 0) + T(' horas', ' hours') : num(d, d < 9.95 ? 1 : 0) + T(' dias', ' days');
+const prazo = d => d < 1 / 24 ? T('menos de 1 hora', 'under 1 hour') : d < 1.5 ? num(d * 24, d * 24 < 10 ? 1 : 0) + T('\u00a0horas', '\u00a0hours') : num(d, d < 9.95 ? 1 : 0) + T('\u00a0dias', '\u00a0days');
 const curto = d => d < 1.5 ? num(d * 24, d * 24 < 10 ? 1 : 0) + ' h' : num(d, d < 9.95 ? 1 : 0) + ' d';
 const html = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let t = D.types.find(x => x.name === 'Dead/Dying Tree') || [...D.types].sort((a, b) => b.vao - a.vao)[0], modo = 'contas', ordem = 'erro', todos = false, dia = null, fim = janela;
@@ -194,7 +194,7 @@ function curva() {
     }
     s += `<path class="certa" d="${caminho(t.c, x, y)}"/>`;
     const ponto = (d, classe, nome, acima) => { if (d === null || d > fim) return ''; const dir = acima ? x(d) > W * .62 : x(d) > e + 130;
-      return `<circle cx="${x(d)}" cy="${y(.5)}" r="6" fill="var(--${classe === 's' ? 'accent' : 'calm2'})" stroke="var(--bg)" stroke-width="2"/><text class="${classe}" x="${x(d) + (dir ? -10 : 10)}" y="${y(.5) + (acima ? -12 : 22)}" text-anchor="${dir ? 'end' : 'start'}">${nome} ${curto(d)}</text>`; };
+      return `<circle cx="${x(d)}" cy="${y(.5)}" r="6" fill="var(--${classe === 's' ? 'accent' : 'calm2'})" stroke="var(--bg)" stroke-width="2"/><text class="${classe}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round" x="${x(d) + (dir ? -10 : 10)}" y="${y(.5) + (acima ? -12 : 22)}" text-anchor="${dir ? 'end' : 'start'}">${nome} ${curto(d)}</text>`; };
     s += ponto(t.usual, 'f', T('conta comum', 'usual count'), false) + ponto(t.median, 's', T('com os abertos', 'counting open'), true);
   } else {
     const fins = t.b.map(b => ({...b, v: em(b.c, fim), d: em(b.c, dia)})), ord = [...fins].reverse();
