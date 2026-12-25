@@ -1,0 +1,291 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webhook Order Sync · Rafael Balchuna</title>
+<meta name="description" content="451 mensagens repetidas, fora de ordem ou perdidas entre uma loja e um ERP. Desligue uma proteção e veja o que quebra. Switch off a safeguard and see what breaks.">
+<style>
+@font-face{font-family:Bricolage;src:url(https://balchuna.github.io/assets/fonts/bricolage-grotesque.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:DM;src:url(https://balchuna.github.io/assets/fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#f7f5ee;--fg:#1b1d1a;--dim:#575951;--line:#c8c8be;--accent:#fa4926;--strong:#b93112;--panel:#eceadf;--calm:#a9b3a6;--calm2:#7d8a7b;--warn:#d99a1c;--mono:ui-monospace,Consolas,monospace}
+[data-theme=dark]{--bg:#181a18;--fg:#f6f2e9;--dim:#babcb4;--line:#464944;--accent:#ff623e;--strong:#ff7856;--panel:#232623;--calm:#59635a;--calm2:#869287;--warn:#e8b040;color-scheme:dark}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0 auto;width:min(90%,1240px);background:var(--bg);color:var(--fg);font:450 16px/1.55 DM,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent)}
+a:hover{color:var(--strong)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;font-weight:680;letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(34px,5vw,68px);max-width:17em;text-wrap:balance;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--strong)}
+h2{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
+.micro{font:500 12px/1.5 var(--mono);letter-spacing:.02em;color:var(--dim)}
+.topo{display:flex;align-items:center;gap:22px;min-height:76px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;flex-wrap:wrap;padding:10px 0}
+.topo .rb{font:750 22px/1 Bricolage,sans-serif;text-decoration:none;letter-spacing:-.06em}
+.topo .rb i{display:inline-block;width:7px;height:7px;background:var(--accent);margin-left:2px}
+.topo .fim{margin-left:auto;display:flex;gap:18px;align-items:center}
+.topo button{background:none;border:0;padding:8px 4px;font-weight:600}
+.topo [aria-pressed=true]{box-shadow:0 2px var(--accent)}
+.abre{padding:clamp(30px,4vw,56px) 0 clamp(22px,3vw,38px)}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--dim);max-width:42em}
+section{padding:clamp(28px,3.6vw,48px) 0;border-top:1px solid var(--line)}
+section>p{color:var(--dim);max-width:46em}
+.placar{display:flex;flex-wrap:wrap;gap:12px clamp(26px,5vw,70px);margin:0 0 20px}
+.placar div{min-width:92px}
+.placar b{display:block;font:680 clamp(32px,4.2vw,54px)/1 Bricolage,sans-serif;letter-spacing:-.04em}
+.placar span{font-size:14px;color:var(--dim)}
+.placar .foco b{color:var(--strong)}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.bt{border:1px solid var(--line);background:none;border-radius:6px;padding:9px 14px;font-weight:600;font-size:15px;min-height:42px;transition:background .15s,border-color .15s}
+.bt:hover{border-color:var(--fg)}
+.bt[aria-pressed=true],.bt.forte{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bt:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+canvas{display:block;width:100%;touch-action:pan-y}
+.quadro{position:relative}
+.dica{position:absolute;z-index:3;left:0;top:0;pointer-events:none;background:var(--fg);color:var(--bg);font-size:14px;line-height:1.4;padding:9px 12px;border-radius:5px;max-width:270px;opacity:0;transition:opacity .12s}
+.dica.on{opacity:1}
+.dica b{display:block}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--dim);margin:12px 0}
+.legenda i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border-radius:2px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0;display:block}
+.tabela{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--dim)}
+details{border-top:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:650}
+details>:not(summary){margin-top:12px}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 26px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:640px){.topo{gap:12px}.topo .fim{gap:12px}.barra .bt{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.grade{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+#pedidos{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+#pedidos button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:3px;border:1.5px solid var(--line);position:relative;transition:background .15s,border-color .15s}
+#pedidos button:hover{border-color:var(--fg)}#pedidos button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#pedidos .fila{background:var(--panel);border-color:var(--calm)}
+#pedidos .certo{background:var(--calm2);border-color:var(--calm2)}
+#pedidos .errado{background:var(--accent);border-color:var(--accent)}
+#pedidos .dobrado{background:var(--warn);border-color:var(--warn)}
+#pedidos [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+#placar{gap:12px clamp(20px,3vw,44px)}
+.legenda i{border:1.5px solid transparent}
+.tempo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:18px}
+.tempo .fases{grid-column:2;display:flex;font-size:13px;color:var(--dim)}.tempo .fases span{overflow:hidden;white-space:nowrap;border-top:3px solid var(--calm);padding:4px 6px 0 0;margin-right:2px}
+#agora{margin-top:12px;min-height:3.1em}
+.chaves{display:grid;border-top:1px solid var(--line)}
+.chaves label{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.chaves b{font-size:16px;line-height:1.35}.chaves span{grid-column:2;font-size:14px;color:var(--dim)}.chaves em{font-style:normal;font-weight:650;color:var(--strong)}
+.chaves input{appearance:none;width:44px;height:24px;border-radius:12px;background:var(--line);margin:1px 0 0;position:relative;cursor:pointer;transition:background .15s;grid-row:1/3}
+.chaves input::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--bg);left:3px;top:3px;transition:left .15s}
+.chaves input:checked{background:var(--fg)}.chaves input:checked::after{left:23px}
+.dupla{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:clamp(24px,4vw,60px)}.dupla p{color:var(--dim)}.dupla #historia p,.dupla .micro{color:var(--dim)}
+.lado h2,.real h2{font-size:24px}.lado .barra{margin-bottom:0}
+#historia{list-style:none;margin:16px 0 0;padding:0;max-width:720px}
+#historia li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--line)}
+#historia .micro{padding-top:3px}#historia .ruim{color:var(--strong);font-weight:600}
+.ficha{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:4px}.ficha h2{margin:0}
+@media(max-width:860px){.grade,.dupla{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#pedidos{grid-template-columns:repeat(14,minmax(0,1fr))}#historia li{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="topo"><a class="rb" href="https://balchuna.github.io/" aria-label="Rafael Balchuna">RB<i></i></a><span>Webhook Order Sync</span>
+<div class="fim"><span><button data-idioma="pt">PT</button><button data-idioma="en">EN</button></span><button id="tema">Escuro</button></div></header>
+<main>
+<div class="abre"><p class="micro" data-en="Simulated store and ERP · 200 orders · the ERP fails 30% of the time">Loja e ERP simulados · 200 pedidos · o ERP falha em 30% das chamadas</p><h1 id="titulo"></h1>
+<p class="lead" data-en="A store tells an ERP about each order by webhook. Messages repeat, arrive out of order or never arrive. Switch off a safeguard and see what breaks.">Uma loja avisa o ERP de cada pedido por webhook. As mensagens se repetem, chegam fora de ordem ou nunca chegam. Desligue uma proteção e veja o que quebra.</p></div>
+<section><div class="grade"><div><div class="placar" id="placar"></div><div id="pedidos" role="group"></div>
+<p class="legenda" id="legenda"></p>
+<div class="tempo"><button class="bt" id="tocar"></button><div><label class="so-leitor" for="passo" data-en="Moment of the day">Momento do dia</label><input type="range" id="passo" min="0"></div><div class="fases" id="fases" aria-hidden="true"></div></div>
+<p id="agora"></p></div>
+<div class="lado"><h2 data-en="Safeguards">Proteções</h2><div class="chaves" id="chaves"></div><div class="barra"><button class="bt" id="todas" data-en="Switch all on">Ligar todas</button><button class="bt" id="nenhuma" data-en="Switch all off">Desligar todas</button></div></div></div></section>
+<section class="dupla"><div><div class="ficha"><h2 id="quem"></h2><button class="bt" id="outro" data-en="Another troubled order">Outro pedido com problema</button></div><p data-en="What support sees when someone asks about an order. Click any square to open its history.">O que o suporte vê quando alguém pergunta de um pedido. Clique em qualquer quadrado para abrir o histórico.</p><ol id="historia"></ol></div>
+<div class="real"><h2 data-en="Is this the real service?">Isto é o serviço de verdade?</h2><p data-en="The page repeats the service’s rules in JavaScript, with the same messages and the same run of failures as the demo. A test runs the real one, on Python and PostgreSQL, and requires both to end with the same counts. It is a study project and has not run in production.">A página repete as regras do serviço em JavaScript, com as mesmas mensagens e a mesma sequência de falhas da demonstração. Um teste roda o de verdade, em Python e PostgreSQL, e exige que os dois terminem com as mesmas contagens. É um projeto de estudo e nunca rodou em produção.</p></div></section>
+</main>
+<footer><span data-en="Made-up orders. No real store or customer.">Pedidos inventados. Nenhuma loja ou cliente real.</span><span>Rafael Balchuna</span></footer>
+<script id="dados" type="application/json">{"versions":[1,3,1,1,3,3,1,2,1,1,2,3,1,3,1,3,1,1,1,2,3,3,3,1,3,1,1,3,3,3,2,2,2,2,2,1,1,2,2,3,2,1,3,1,1,2,3,3,2,3,3,3,1,2,3,1,3,3,3,2,3,1,2,3,2,1,1,2,2,1,2,2,2,2,2,1,1,1,3,1,3,2,1,2,2,3,1,3,3,2,2,2,1,3,1,1,2,1,3,1,3,3,2,1,1,2,3,2,2,1,2,2,2,1,3,3,2,3,1,2,3,1,2,1,3,1,1,3,2,1,1,2,1,2,3,1,2,1,2,3,2,1,1,1,1,3,1,3,3,3,2,2,2,2,3,2,3,3,1,1,3,3,3,2,2,3,1,1,1,3,2,1,2,2,1,2,3,1,3,2,3,2,1,1,3,2,3,1,1,3,3,2,3,2,3,1,2,1,2,1],"messages":[[150,1],[157,1],[195,3],[6,2],[25,1],[73,1],[194,1],[167,1],[118,3],[170,3],[67,1],[144,1],[112,1],[98,1],[72,1],[79,2],[156,2],[141,1],[199,1],[31,1],[69,2],[129,2],[183,1],[55,3],[189,1],[39,2],[153,2],[72,1],[165,1],[114,1],[8,2],[136,1],[170,1],[110,1],[174,2],[111,1],[125,3],[47,1],[195,2],[26,1],[149,2],[79,3],[194,2],[47,3],[23,2],[120,1],[89,1],[51,1],[97,1],[79,2],[125,2],[81,2],[40,2],[39,1],[92,2],[27,1],[156,1],[162,3],[29,2],[88,1],[43,2],[84,1],[128,3],[41,2],[125,1],[106,2],[190,3],[37,1],[28,1],[116,3],[193,1],[120,2],[55,2],[163,2],[54,1],[98,1],[57,3],[86,1],[58,2],[159,1],[162,1],[18,1],[14,2],[48,1],[179,2],[22,1],[176,2],[175,1],[30,3],[99,1],[158,1],[196,1],[179,1],[75,2],[38,1],[66,1],[64,1],[109,1],[122,1],[102,3],[46,1],[138,1],[32,2],[57,3],[85,2],[55,3],[112,2],[101,2],[84,2],[194,2],[185,3],[20,1],[74,1],[95,1],[155,2],[106,1],[32,1],[88,3],[12,2],[78,1],[104,1],[59,1],[117,1],[20,1],[170,3],[113,1],[86,1],[150,3],[91,2],[158,3],[104,1],[12,2],[29,1],[173,1],[193,3],[130,1],[190,1],[27,1],[88,3],[146,2],[178,1],[107,2],[33,2],[145,1],[116,2],[8,1],[15,1],[99,2],[7,1],[38,1],[56,1],[101,3],[166,2],[187,1],[168,1],[118,2],[10,1],[50,1],[34,1],[109,2],[123,2],[132,1],[181,2],[198,1],[46,2],[191,3],[93,1],[132,1],[108,1],[185,2],[50,2],[47,2],[55,1],[103,1],[126,1],[90,1],[107,3],[90,2],[118,2],[177,1],[23,1],[5,1],[51,3],[149,1],[172,1],[31,2],[177,2],[94,1],[191,2],[157,2],[197,2],[135,2],[81,1],[157,1],[112,2],[35,2],[182,2],[100,1],[6,1],[186,2],[182,2],[108,2],[106,2],[144,1],[51,2],[142,1],[58,3],[146,1],[131,1],[155,3],[118,1],[3,1],[61,1],[154,2],[163,1],[28,3],[72,2],[17,1],[137,1],[192,1],[164,2],[141,2],[169,1],[67,1],[94,2],[161,1],[150,2],[152,1],[30,1],[127,1],[181,1],[89,3],[154,1],[187,2],[155,1],[61,3],[2,3],[59,2],[187,3],[107,3],[41,1],[195,1],[99,3],[162,2],[34,2],[45,1],[185,3],[165,2],[12,1],[28,2],[86,2],[84,2],[154,2],[24,1],[102,2],[76,1],[129,1],[22,3],[176,1],[135,3],[186,1],[59,3],[58,2],[60,2],[149,3],[22,2],[65,1],[128,1],[20,2],[153,1],[26,1],[71,2],[21,2],[121,3],[183,1],[192,1],[134,2],[33,1],[148,3],[176,2],[51,3],[121,1],[101,1],[29,2],[96,1],[36,1],[166,3],[9,1],[164,1],[199,2],[35,1],[157,3],[146,3],[195,3],[143,1],[115,1],[142,1],[122,1],[40,1],[75,1],[40,3],[111,2],[87,1],[103,2],[42,1],[148,1],[161,2],[191,1],[60,1],[81,2],[80,1],[6,3],[120,1],[12,3],[161,3],[107,1],[39,2],[48,3],[30,3],[25,3],[2,2],[42,1],[64,2],[52,3],[139,2],[191,2],[115,1],[69,1],[190,2],[89,2],[1,1],[40,3],[94,3],[57,2],[82,2],[11,1],[43,3],[86,3],[151,2],[88,2],[97,2],[94,3],[2,1],[184,1],[102,2],[43,1],[49,2],[123,1],[14,1],[79,1],[63,1],[163,3],[74,2],[184,1],[53,1],[102,1],[182,1],[24,1],[16,2],[44,1],[115,2],[65,2],[171,1],[21,3],[181,1],[118,1],[16,1],[125,3],[108,1],[38,2],[174,1],[192,2],[52,2],[91,1],[59,2],[57,1],[149,2],[82,1],[140,2],[105,1],[151,1],[136,1],[179,3],[116,1],[177,3],[180,1],[29,3],[44,1],[63,2],[128,2],[143,1],[50,3],[152,2],[140,1],[200,1],[65,1],[5,2],[11,2],[64,3],[6,1],[92,1],[71,2],[48,2],[185,1],[139,1],[119,1],[77,1],[54,2],[61,3],[148,2],[81,3],[171,2],[83,1],[53,1],[48,3],[14,3],[68,2],[43,3],[30,2],[61,2],[193,2],[147,1],[13,1],[35,1],[170,2],[113,1],[111,2],[153,1],[90,1],[4,1],[121,2],[33,1],[69,1],[21,1],[58,1],[166,1],[23,3],[68,1],[115,2],[88,1],[173,2],[5,3],[70,1],[22,1],[113,2],[49,1],[188,1],[192,2],[16,3],[73,2],[25,2]],"lost":19,"luck":["ok","ok","down","ok","down","ok","down","ok","down","ok","down","ok","down","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","down","ok","down","lost","down","lost","down","ok","ok","ok","ok","down","ok","down","ok","ok","ok","down","ok","ok","down","down","ok","ok","ok","ok","ok","ok","ok","ok","down","down","ok","ok","ok","ok","ok","ok","ok","lost","down","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","down","down","ok","ok","ok","lost","ok","ok","lost","ok","ok","ok","lost","lost","ok","ok","ok","ok","ok","down","lost","ok","ok","down","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","down","down","ok","down","ok","ok","down","ok","ok","down","ok","ok","ok","down","down","down","down","lost","down","down","ok","ok","down","down","ok","down","ok","ok","down","ok","ok","down","ok","down","ok","ok","down","ok","ok","down","lost","lost","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","ok","down","ok","ok","lost","ok","ok","lost","ok","ok","lost","ok","ok","ok","ok","ok","ok","down","down","ok","ok","down","lost","ok","ok","ok","ok","down","down","down","ok","ok","ok","ok","ok","lost","ok","ok","ok","lost","ok","ok","ok","ok","ok","ok","down","ok","lost","down","lost","ok","lost","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","down","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","down","ok","ok","ok","lost","ok","ok","ok","down","ok","ok","down","ok","lost","ok","ok","ok","lost","ok","down","ok","ok","ok","lost","ok","ok","ok","down","down","ok","down","ok","ok","lost","lost","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","ok","down","down","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","down","ok","down","ok","ok","ok","ok","ok","ok","down","ok","down","ok","ok","ok","down","ok","lost","ok","lost","ok","ok","ok","ok","ok","ok","down","down","down","ok","down","ok","down","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","down","lost","down","lost","ok","ok","down","ok","ok","ok","ok","ok","lost","ok","down","lost","ok","down","ok","down","ok","ok","ok","ok","ok","ok","ok","ok","ok","down","ok","lost","ok","ok","ok","ok","down","down","lost","ok","down","ok","down","lost","ok","lost","ok","ok","ok","ok","ok","ok","down","lost","ok","ok","lost","ok","ok","lost","ok","down","down","ok","lost","ok","ok","ok","ok","lost","ok","down","down","down","ok","ok","ok","down","ok","lost","down","lost","ok","ok","ok","ok","ok","ok","lost","ok","down","ok","ok","ok","ok","ok","down","lost","ok","ok","ok","ok","ok","ok","ok","ok","lost","ok","ok","down","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","lost","ok","ok","ok","ok","ok","ok","ok","lost","lost","ok","down","down","down","down","lost","lost","ok","lost","ok","lost","down","lost","down","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","down","down","lost","ok","down","ok","lost","ok","lost","ok","ok","ok","ok","ok","lost","ok","down","lost","ok","down","ok","ok","down","lost","ok","ok","ok","ok","ok","down","ok","ok","ok","ok","down","down","ok","ok","ok","ok","down","ok","ok","ok","ok","ok","ok","lost","lost","down","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","ok","ok","lost","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","lost","down","ok","down","ok","ok","ok","ok","ok","ok","down","down","ok","ok","down","ok","down"]}</script>
+<script>
+// The service's rules, small enough to run in the page, so each protection can be switched off.
+// With all of them on it must end exactly like the real demo: tests/test_page.py checks that.
+const ALL = {repeat: true, version: true, key: true, retry: true, reconcile: true};
+const REFUSED = 13;                       // the ERP never accepts order A-0013
+
+function simulate(data, on = ALL, limit = Infinity) {
+  const steps = [], store = data.versions, known = {}, erp = {}, copies = {}, keys = new Set(), seen = new Set();
+  let queue = [], luck = 0, before = null;
+  const full = () => steps.length >= limit;
+  const wrong = () => store.filter((v, i) => erp[i + 1] !== v).length;
+  function apply(order, version, kind) {
+    const old = known[order], event = `${kind}:${order}:${version}`;
+    let result = 'applied';
+    if (on.repeat && seen.has(event)) result = 'duplicate';
+    else if (on.version && old && version <= old.version) result = 'stale';
+    seen.add(event);
+    if (result === 'applied') {
+      known[order] = {version, synced: old ? old.synced : 0, attempts: 0, dead: false};
+      queue = queue.filter(o => o !== order); queue.push(order);
+    }
+    steps.push({kind, order, version, result});
+  }
+  function drain() {
+    while (queue.length && !full()) {
+      const order = queue.shift(), k = known[order];
+      if (k.dead || k.version <= k.synced) continue;
+      if (order === REFUSED) { k.dead = true; steps.push({kind: 'call', order, version: k.version, result: 'refused'}); continue; }
+      const roll = data.luck[luck++ % data.luck.length], key = order + ':' + k.version;
+      let result = roll, again = false;
+      if (roll !== 'down') {
+        again = keys.has(key);
+        if (!again || !on.key) { if (again) copies[order] = (copies[order] || 0) + 1; erp[order] = k.version; keys.add(key); }
+      }
+      if (roll === 'ok') k.synced = k.version;
+      else if (on.retry) { k.attempts++; queue.push(order); }
+      else k.dead = true;
+      steps.push({kind: 'call', order, version: k.version, result, again, stop: k.dead});
+    }
+  }
+  for (const [order, version] of data.messages) { if (full()) break; apply(order, version, 'message'); }
+  const calls = steps.length;
+  if (!full()) drain();
+  const check = steps.length;
+  if (!full()) {
+    before = wrong();
+    if (on.reconcile) store.forEach((v, i) => { if (!full() && (!known[i + 1] || known[i + 1].version < v)) apply(i + 1, v, 'reconcile'); });
+  }
+  const recovered = steps.length - check;
+  if (!full()) drain();
+  const count = f => steps.filter(f).length;
+  return {steps, known, erp, copies, queue, before, recovered, marks: {calls, check}, done: !full(), wrong: wrong(),
+    duplicated: Object.keys(copies).length,
+    calls: count(s => s.kind === 'call'), failures: count(s => s.result === 'down' || s.result === 'lost'),
+    repeated: count(s => s.again), results: Object.fromEntries(['applied', 'duplicate', 'stale'].map(r => [r, count(s => s.kind === 'message' && s.result === r)]))};
+}
+if (typeof module !== 'undefined') module.exports = {simulate, ALL};
+
+</script>
+<script>
+// Tema, idioma, dica e canvas: o que todas as páginas dos projetos compartilham.
+const raiz = document.documentElement, $ = s => document.querySelector(s);
+let idioma = new URLSearchParams(location.search).get('lang') || (navigator.language || 'pt').slice(0, 2);
+idioma = idioma === 'pt' ? 'pt' : 'en';
+const T = (pt, en) => idioma === 'pt' ? pt : en;
+const num = (v, casas = 0) => v.toLocaleString(idioma === 'pt' ? 'pt-BR' : 'en-US', {minimumFractionDigits: casas, maximumFractionDigits: casas});
+const cor = nome => getComputedStyle(raiz).getPropertyValue('--' + nome).trim();
+const aoMudar = [];
+const redesenhar = () => aoMudar.forEach(f => f());
+function aplicarIdioma() {
+  raiz.lang = T('pt-BR', 'en');
+  document.querySelectorAll('[data-en]').forEach(e => { e.dataset.pt ??= e.innerHTML; e.innerHTML = e.dataset[idioma]; });
+  document.querySelectorAll('[data-idioma]').forEach(b => b.setAttribute('aria-pressed', b.dataset.idioma === idioma));
+}
+function aplicarTema(t) {
+  raiz.dataset.theme = t;
+  $('#tema').textContent = t === 'dark' ? T('Claro', 'Light') : T('Escuro', 'Dark');
+}
+let guardado = null;
+try { guardado = localStorage.getItem('tema'); } catch {}
+const tema = () => raiz.dataset.theme;
+aplicarIdioma();
+aplicarTema(guardado || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'));
+$('#tema').onclick = () => { aplicarTema(tema() === 'dark' ? 'light' : 'dark'); try { localStorage.setItem('tema', tema()); } catch {} redesenhar(); };
+document.querySelectorAll('[data-idioma]').forEach(b => b.onclick = () => { idioma = b.dataset.idioma; aplicarIdioma(); aplicarTema(tema()); redesenhar(); });
+function preparar(canvas, altura) {
+  const largura = canvas.clientWidth, d = Math.min(devicePixelRatio || 1, 2);
+  canvas.style.height = altura + 'px';
+  if (canvas.width !== Math.round(largura * d) || canvas.height !== Math.round(altura * d)) { canvas.width = largura * d; canvas.height = altura * d; }
+  const c = canvas.getContext('2d');
+  c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, largura, altura);
+  return [c, largura];
+}
+function dica(quadro, x, y, html) {
+  const e = quadro.querySelector('.dica');
+  if (!html) return e.classList.remove('on');
+  e.innerHTML = html; e.classList.add('on');
+  const w = e.offsetWidth, h = e.offsetHeight;
+  e.style.transform = `translate(${Math.max(0, Math.min(quadro.clientWidth - w, x - w / 2))}px,${y - h - 14 < -40 ? y + 20 : y - h - 14}px)`;
+}
+new ResizeObserver(redesenhar).observe(document.body);
+document.fonts?.ready.then(redesenhar);
+
+const D = JSON.parse($('#dados').textContent), N = D.versions.length;
+const PROT = [
+  ['version', 'Conferir a versão do pedido', 'Check the order version', 'Aviso antigo não apaga o mais novo.', 'An old notice never overwrites a newer one.'],
+  ['key', 'Chave de idempotência', 'Idempotency key', 'Se a resposta do ERP se perde, repetir não cria outro pedido.', 'If the ERP’s answer is lost, trying again does not create a second order.'],
+  ['retry', 'Tentar de novo', 'Retry', 'Uma falha do ERP volta para a fila.', 'An ERP failure goes back to the queue.'],
+  ['reconcile', 'Conferir com a loja', 'Reconcile with the store', 'Só a loja sabe dos avisos que nunca saíram.', 'Only the store knows about notices that never left.'],
+  ['repeat', 'Reconhecer repetidas', 'Recognise repeats', 'A mesma mensagem conta uma vez só.', 'The same message counts once.'],
+];
+const VERSAO = [null, ['criado', 'created'], ['pago', 'paid'], ['enviado', 'shipped']];
+const on = {...ALL}, base = simulate(D), so = Object.fromEntries(PROT.map(([k]) => [k, simulate(D, {...ALL, [k]: false})]));
+let r = base, passo = base.steps.length, foco = REFUSED, relogio = null;
+const cod = o => 'A-' + String(o).padStart(4, '0'), st = v => VERSAO[v][idioma === 'pt' ? 0 : 1];
+const plural = (n, um, varios) => `${num(n)}\u00a0${n === 1 ? um : varios}`;
+
+function estado(m) {   // como cada pedido está no passo escolhido
+  const espera = new Set(m.queue), fim = passo >= r.marks.check;
+  return D.versions.map((v, i) => { const o = i + 1, k = m.known[o], certo = m.erp[o] === v;
+    if (m.copies[o]) return 'dobrado';
+    if (certo) return 'certo';
+    if (espera.has(o)) return 'fila';
+    return k && (k.dead || k.synced) || fim ? 'errado' : 'nada'; });
+}
+function nomes() { return {nada: T('ainda sem aviso', 'no notice yet'), fila: T('na fila para o ERP', 'waiting for the ERP'), certo: T('igual nos dois lados', 'same on both sides'), errado: T('errado no ERP', 'wrong in the ERP'), dobrado: T('duplicado no ERP', 'duplicated in the ERP')}; }
+function agora() {
+  const m = simulate(D, on, passo), e = estado(m), s = r.steps[passo - 1], n = nomes(), conta = c => e.filter(x => x === c).length;
+  $('#pedidos').querySelectorAll('button').forEach((b, i) => { b.className = e[i]; b.setAttribute('aria-pressed', i + 1 === foco); b.setAttribute('aria-label', cod(i + 1) + ', ' + n[e[i]]); b.title = cod(i + 1) + ' · ' + n[e[i]]; });
+  $('#placar').innerHTML = `<div><b>${num(conta('certo'))}</b><span>${T('iguais nos dois lados', 'same on both sides')}</span></div><div class="foco"><b>${num(m.wrong && conta('errado'))}</b><span>${T('errados no ERP', 'wrong in the ERP')}</span></div><div><b>${num(conta('dobrado'))}</b><span>${T('duplicados', 'duplicated')}</span></div><div><b>${num(m.calls)}</b><span>${T('chamadas ao ERP', 'ERP calls')}</span></div>`;
+  $('#passo').value = passo;
+  $('#agora').innerHTML = s ? `<span class="micro">${T('passo', 'step')} ${num(passo)} ${T('de', 'of')} ${num(r.steps.length)}</span><br><b>${cod(s.order)}</b>: ${frase(s)}` : T('Nada chegou ainda.', 'Nothing has arrived yet.');
+  historia(e[foco - 1]);
+}
+function frase(s) {
+  const v = st(s.version);
+  if (s.kind === 'message') return s.result === 'applied' ? T(`chega o aviso “${v}” e o serviço grava.`, `the “${v}” notice arrives and is stored.`) : s.result === 'stale' ? T(`chega o aviso “${v}”, mais velho que o já gravado. Ignorado.`, `the “${v}” notice arrives, older than the stored one. Ignored.`) : T(`o aviso “${v}” chega repetido. Ignorado.`, `the “${v}” notice arrives again. Ignored.`);
+  if (s.kind === 'reconcile') return T(`a loja diz “${v}”, e esse aviso nunca tinha chegado. Recuperado.`, `the store says “${v}”, and that notice never arrived. Recovered.`);
+  const para = s.stop && s.result !== 'refused' ? T(' Ninguém tenta de novo.', ' Nobody tries again.') : '';
+  if (s.result === 'refused') return T('o ERP recusa a moeda. Repetir não ajudaria, então o pedido para e espera uma pessoa.', 'the ERP refuses the currency. Trying again would not help, so the order stops and waits for a person.');
+  if (s.result === 'down') return T(`o ERP está fora do ar para “${v}”.`, `the ERP is down for “${v}”.`) + para;
+  const copia = s.again ? (on.key ? T(' A chave já era conhecida, então nada foi duplicado.', ' The key was already known, so nothing was duplicated.') : T(' Sem a chave, o ERP criou outro pedido.', ' Without the key, the ERP created another order.')) : '';
+  if (s.result === 'lost') return T(`o ERP salva “${v}”, mas a resposta se perde.`, `the ERP saves “${v}”, but its answer is lost.`) + copia + para;
+  return T(`o ERP confirma “${v}”.`, `the ERP confirms “${v}”.`) + copia;
+}
+function historia(e) {
+  $('#quem').textContent = cod(foco) + ': ' + nomes()[e];
+  const l = r.steps.slice(0, passo).map((s, i) => [s, i + 1]).filter(([s]) => s.order === foco), v = D.versions[foco - 1];
+  $('#historia').innerHTML = l.map(([s, i]) => `<li><span class="micro">${T('passo', 'step')} ${num(i)}</span><span class="${['down', 'lost', 'refused'].includes(s.result) ? 'ruim' : ''}">${frase(s).replace(/^./, c => c.toUpperCase())}</span></li>`).join('')
+    + `<li><span class="micro">${T('na loja', 'in the store')}</span><span>${T(`O estado certo é “${st(v)}”.`, `The right state is “${st(v)}”.`)}${l.length ? '' : T(' Nenhum aviso chegou até aqui.', ' No notice has arrived so far.')}</span></li>`;
+}
+function titulo() {
+  const e = r.wrong, d = r.duplicated, erros = plural(e, T('pedido errado', 'wrong order'), T('pedidos errados', 'wrong orders')), dup = plural(d, T('duplicado', 'duplicate'), T('duplicados', 'duplicates'));
+  $('#titulo').innerHTML = T(`${num(D.messages.length)} mensagens bagunçadas. No fim, <em>${erros}</em>${d ? ` e <em>${dup}</em>` : ''}.`, `${num(D.messages.length)} messy messages. In the end, <em>${erros}</em>${d ? ` and <em>${dup}</em>` : ''}.`);
+}
+function chaves() {
+  $('#chaves').innerHTML = PROT.map(([k, pt, en, dpt, den]) => { const s = so[k], a = s.wrong - base.wrong, d = s.duplicated, antes = s.calls - base.calls;
+    const efeito = a > 0 ? T(`Sem ela: ${plural(s.wrong, 'errado', 'errados')}.`, `Without it: ${s.wrong} wrong.`) : d ? T(`Sem ela: ${d} duplicados.`, `Without it: ${d} duplicated.`) : antes > 0 ? T(`Sem ela, ${s.before} errados até a conferência consertar, com ${antes} chamadas a mais.`, `Without it, ${s.before} wrong until reconciliation repairs them, with ${antes} more calls.`) : T('Sozinha não muda o resultado: a versão já cobre.', 'Alone it changes nothing: the version check covers it.');
+    return `<label for="p-${k}"><input type="checkbox" role="switch" id="p-${k}" ${on[k] ? 'checked' : ''}><b>${T(pt, en)}</b><span>${T(dpt, den)} <em>${efeito}</em></span></label>`; }).join('');
+  PROT.forEach(([k]) => $('#p-' + k).onchange = ev => { on[k] = ev.target.checked; mudou(); });
+}
+function mudou() {
+  parar(); r = simulate(D, on); passo = r.steps.length; $('#passo').max = passo; titulo(); fases(); agora();
+}
+function fases() {
+  const m = r.marks, t = r.steps.length, f = [[m.calls, T('avisos da loja', 'store notices')], [m.check - m.calls, T('envio ao ERP', 'sending to the ERP')], [t - m.check, on.reconcile ? T('conferência', 'check') : '']];
+  $('#fases').innerHTML = f.filter(([n]) => n).map(([n, nome]) => `<span style="flex:${n} 1 0" title="${nome}">${n / t > .09 || innerWidth > 1100 ? nome : ''}</span>`).join('');
+}
+function parar() { clearInterval(relogio); relogio = null; $('#tocar').textContent = T('Ver o dia passar', 'Play the day'); }
+$('#tocar').onclick = () => { if (relogio) return parar(); if (passo >= r.steps.length) passo = 0; $('#tocar').textContent = T('Pausar', 'Pause');
+  relogio = setInterval(() => { passo = Math.min(r.steps.length, passo + 4); agora(); if (passo >= r.steps.length) parar(); }, 50); };
+$('#passo').oninput = () => { parar(); passo = +$('#passo').value; agora(); };
+const todas = v => () => { PROT.forEach(([k]) => { on[k] = v; $('#p-' + k).checked = v; }); mudou(); };
+$('#todas').onclick = todas(true); $('#nenhuma').onclick = todas(false);
+$('#outro').onclick = () => { const e = estado(simulate(D, on, passo)), n = Array.from({length: N}, (_, i) => (foco + i) % N + 1);
+  const ruim = n.find(o => ['errado', 'dobrado'].includes(e[o - 1]) && o !== foco) || n.find(o => r.steps.some(s => s.order === o && ['lost', 'down'].includes(s.result))); foco = ruim || foco; agora(); };
+$('#pedidos').innerHTML = D.versions.map((_, i) => `<button data-o="${i + 1}"></button>`).join('');
+$('#pedidos').querySelectorAll('button').forEach(b => b.onclick = () => { foco = +b.dataset.o; agora(); });
+function tudo() {
+  $('#pedidos').setAttribute('aria-label', T('Os 200 pedidos', 'The 200 orders')); const n = nomes();
+  $('#legenda').innerHTML = [['nada', 'transparent;border-color:var(--line)'], ['fila', 'var(--panel);border-color:var(--calm)'], ['certo', 'var(--calm2)'], ['errado', 'var(--accent)'], ['dobrado', 'var(--warn)']].map(([k, c]) => `<span><i style="background:${c}"></i>${n[k]}</span>`).join('');
+  if (!relogio) parar(); $('#passo').max = r.steps.length; titulo(); chaves(); fases(); agora();
+}
+aoMudar.push(tudo); tudo();
+</script></body></html>
