@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webhook Order Sync · Rafael Balchuna</title>
 <meta name="description" content="451 mensagens repetidas, fora de ordem ou perdidas entre uma loja e um ERP. Desligue uma proteção e veja o que quebra. Switch off a safeguard and see what breaks.">
+<link rel="icon" href="https://balchuna.github.io/assets/rb.svg">
 <style>
 @font-face{font-family:Bricolage;src:url(https://balchuna.github.io/assets/fonts/bricolage-grotesque.woff2);font-weight:200 800;font-display:swap}
 @font-face{font-family:DM;src:url(https://balchuna.github.io/assets/fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
@@ -270,7 +271,7 @@ function mudou() {
 }
 function fases() {
   const m = r.marks, t = r.steps.length, f = [[m.calls, T('avisos da loja', 'store notices')], [m.check - m.calls, T('envio ao ERP', 'sending to the ERP')], [t - m.check, on.reconcile ? T('conferência', 'check') : '']];
-  $('#fases').innerHTML = f.filter(([n]) => n).map(([n, nome]) => `<span style="flex:${n} 1 0" title="${nome}">${n / t > .09 || innerWidth > 1100 ? nome : ''}</span>`).join('');
+  $('#fases').innerHTML = f.filter(([n]) => n).map(([n, nome]) => `<span style="flex:${n} 1 0" title="${nome}">${n / t > .09 ? nome : ''}</span>`).join('');
 }
 function parar() { clearInterval(relogio); relogio = null; $('#tocar').textContent = T('Ver o dia passar', 'Play the day'); }
 $('#tocar').onclick = () => { if (relogio) return parar(); if (passo >= r.steps.length) passo = 0; $('#tocar').textContent = T('Pausar', 'Pause');
