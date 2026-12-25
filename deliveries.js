@@ -69,7 +69,7 @@ function drawDeliveries(canvas,{dark,en,active=-1,labels=true}){
     line(tx,y+(small?8:21),tx,ty,1,ink);
     ctx.beginPath();ctx.arc(tx,ty,4.6,0,7);ctx.fillStyle=paper;ctx.fill();
     ctx.beginPath();ctx.arc(tx,ty,3.1,0,7);ctx.fillStyle=red;ctx.fill();
-    if(small)text(name+' '+pct,tx,y,strong);
+    if(small)text(name+': '+pct,tx,y,strong);
     else{text(name,tx,y);text(pct+(en?' late':' com atraso'),tx,y+14,strong)}
   };
   note(45,2,small?26:28,small?'Nov/17':(en?'Black Friday week, 2017':'Semana da Black Friday, 2017'),'17%');
