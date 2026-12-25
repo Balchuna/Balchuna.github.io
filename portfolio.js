@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const tr=(pt,eng)=>en?eng:pt;
 if(en){
-  document.title='Rafael Balchuna — Data Analyst · São Paulo';
+  document.title='Rafael Balchuna · Data Analyst · São Paulo';
   $('meta[name=description]').content='Data analytics, process automation and web development by Rafael Balchuna. Explore SQL, Power BI and Python projects.';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label));
@@ -10,9 +10,31 @@ if(en){
 const tech=hash=>'technical.html'+(en?'?lang=en':'')+hash;
 $('#verificacao').href=tech('#verificacao');
 const dark=()=>document.documentElement.dataset.theme==='dark';
+const chart=$('canvas'),caption=$('#week'),captionText=caption.textContent;
+let week=-1,frame=0;
+$('#figure-source').href='/painel-ecommerce-macro-br/'+(en?'?lang=en':'');
+function showWeek(next){
+  const last=DELIVERIES.rows.length-1;
+  next=next<0||next>last?-1:next;
+  if(next===week)return;
+  week=next;
+  if(week<0)caption.textContent=captionText;
+  else{
+    const day=new Date(DELIVERIES.start+'T12:00:00');day.setDate(day.getDate()+7*week);
+    const locale=en?'en-GB':'pt-BR',total=DELIVERIES.total[week];
+    const date=day.toLocaleDateString(locale,{day:'2-digit',month:'short',year:'numeric'});
+    const late=(100*DELIVERIES.late[week]/total).toLocaleString(locale,{maximumFractionDigits:1});
+    caption.textContent=tr(`Semana de ${date}: ${total.toLocaleString(locale)} pedidos, ${late}% com atraso`,`Week of ${date}: ${total.toLocaleString(locale)} orders, ${late}% late`);
+  }
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(paint);
+}
+chart.onpointermove=chart.onpointerdown=e=>{const box=chart.getBoundingClientRect();showWeek(weekAt((e.clientY-box.top)/box.height))};
+chart.onpointerleave=()=>showWeek(-1);
+let shownWidth=0;
+new ResizeObserver(()=>{if(chart.clientWidth!==shownWidth){shownWidth=chart.clientWidth;paint()}}).observe(chart);
 function paint(){
   $('#theme').setAttribute('aria-pressed',String(dark()));
-  drawTerrain($('canvas'),dark());
+  drawDeliveries(chart,{dark:dark(),en,active:week});
 }
 paint();
 $('#theme').onclick=()=>{
@@ -34,18 +56,15 @@ const projects=[
   {id:'ecommerce',cat:'data',area:'E-commerce',title:tr('Olist: atraso e avaliação','Olist: late delivery and ratings'),
    copy:tr('Em uma base de 99.441 pedidos, as entregas no prazo receberam nota média de 4,29/5. Nas atrasadas, a média foi 2,27. Comparei regiões e conferi os indicadores em SQL.','Across a dataset of 99,441 orders, on-time deliveries averaged 4.29/5 against 2.27 for late deliveries. I compared regions and checked the metrics in SQL.'),
    stack:'Power BI · SQL · Python',img:tr('painel-ecommerce.png','olist-en.png'),tone:'#e9c9af',links:[[panel,'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')],[tr('Prioridades','Priorities'),'/painel-ecommerce-macro-br/'+(en?'?lang=en':'')+'#p5'],[source,repo+'painel-ecommerce-macro-br']]},
-  {id:'sales-intelligence',cat:'data',area:tr('Vendas','Sales analytics'),title:'Sales Intelligence',
-   copy:tr('Qual canal de prospecção rende mais por hora? Criei um organizador de vendas que acompanha propostas, pagamentos e tempo de trabalho. A demonstração compara os primeiros 30 dias de cada empresa com dados fictícios.','Which sales channel brings in the most cash per hour? I built a tool to track quotes, payments and time. The demo uses synthetic data to compare the first 30 days after outreach.'),
-   stack:'Python · SQLite · SQL',img:'sales-intelligence.png',tone:'#e0e5dc',links:[[tr('Explorar painel','Dashboard (PT)'),'/sales-intelligence/'],[source,repo+'sales-intelligence']]},
-  {id:'idea-sst',cat:'auto',area:tr('Projeto profissional','Client work'),title:'IDEA Central',
-   copy:tr('Para uma construtora, criei um sistema que valida dados de planilhas antes de gerar certificados e fichas de EPI. A verificação inicial bloqueou 12 de 172 cadastros para revisão.','I built a tool for a construction company to check spreadsheet records before generating safety documents. The first validation flagged 12 of 172 records for review.'),
-   stack:'Python · SQLite · Node.js',tone:'#d3d4b9',diagram:['IDEA Central','Excel → Python → SQLite → PDF'],links:[[details,tech('#idea-sst')]]},
-  {id:'hope-alivios',cat:'web',area:tr('Saúde','Healthcare'),title:'Hope Fisioterapia',
-   copy:tr('Organizei os tratamentos, as informações de atendimento e o caminho até o agendamento em um site pensado para quem busca fisioterapia pelo celular.','A mobile-friendly physiotherapy site where visitors can compare treatments, find practice information and request an appointment.'),
-   stack:'Next.js · TypeScript',img:'hope.jpg',tone:'#dad3c9',links:[[demo,'https://hopefisioterapia.netlify.app/']]},
   {id:'radar-vagas',cat:'data',area:tr('Mercado de trabalho','Labor market'),title:tr('Radar de vagas de dados','Data jobs radar'),
    copy:tr('Comparo as habilidades pedidas por 31 empresas em três plataformas. Um teste estatístico mostra que nenhuma habilidade separa com segurança as vagas de entrada das demais.','I compare skills across 31 companies using three job boards. A statistical test shows that no skill reliably separates entry-level postings from the rest.'),
    stack:'Python · SQLite · ETL',img:'radar.png',tone:'#c4d4db',links:[[tr('Abrir painel','Live dashboard (PT)'),'/radar-vagas-dados/'],[source,repo+'radar-vagas-dados']]},
+  {id:'idea-sst',cat:'auto',area:tr('Projeto profissional','Client work'),title:'IDEA Central',
+   copy:tr('Para uma construtora, criei um sistema que valida dados de planilhas antes de gerar certificados e fichas de EPI. A verificação inicial bloqueou 12 de 172 cadastros para revisão.','I built a tool for a construction company to check spreadsheet records before generating safety documents. The first validation flagged 12 of 172 records for review.'),
+   stack:'Python · SQLite · Node.js',tone:'#d3d4b9',diagram:['IDEA Central','Excel → Python → SQLite → PDF'],links:[[details,tech('#idea-sst')]]},
+  {id:'sales-intelligence',cat:'data',area:tr('Vendas','Sales analytics'),title:'Sales Intelligence',
+   copy:tr('Qual canal de prospecção rende mais por hora? Criei um organizador de vendas que acompanha propostas, pagamentos e tempo de trabalho. A demonstração compara os primeiros 30 dias de cada empresa com dados fictícios.','Which sales channel brings in the most cash per hour? I built a tool to track quotes, payments and time. The demo uses synthetic data to compare the first 30 days after outreach.'),
+   stack:'Python · SQLite · SQL',img:'sales-intelligence.png',tone:'#e0e5dc',links:[[tr('Explorar painel','Dashboard (PT)'),'/sales-intelligence/'],[source,repo+'sales-intelligence']]},
   {id:'painel-sst',cat:'data',area:tr('Operações','Operations'),title:tr('Certificações de segurança','Safety certifications'),
    copy:tr('Com dados sintéticos de 150 funcionários, modelei o controle de treinamentos para distinguir registros ausentes, prazos vencidos e vencimentos nos próximos 30, 60 e 90 dias.','Using synthetic records for 150 employees, I built a dashboard to distinguish missing training records, overdue renewals and items due in 30, 60 and 90 days.'),
    stack:'Power BI · DAX · SQL',img:'painel-sst.png',tone:'#ccdaca',links:[[tr('Abrir painel','Dashboard (PT)'),'/sst/'],[source,repo+'painel-certificacoes-sst']]},
@@ -55,12 +74,15 @@ const projects=[
   {id:'eva-flights',cat:'web',area:tr('Viagens','Travel'),title:'Eva Flights',
    copy:tr('Um buscador local de passagens que reúne quatro fontes e mostra a idade das tarifas quando disponível. A demonstração funciona sem chaves de API.','A local flight search tool combining four sources and showing the age of fares when available. The demo works without API keys.'),
    stack:'React · Node.js · APIs',img:'eva.png',tone:'#c8d8e0',links:[[tr('Vídeo de 45 s','45s demo (PT)'),'/assets/eva-demo.mp4'],[source,repo+'eva-flights']]},
-  {id:'wilton-bjj',cat:'web',area:tr('Esportes','Sports'),title:'Wilton BJJ',
-   copy:tr('Uma página bilíngue apresenta a trajetória de um professor de jiu-jítsu e facilita o contato de alunos interessados em aulas.','A bilingual website that introduces a jiu-jitsu instructor and helps prospective students get in touch about classes.'),
-   stack:'Web · PT / EN',img:'wilton.png',tone:'#cfcabc',links:[[demo,'https://portfolio-wilton.netlify.app/']]},
   {id:'dungeon-alchemist-mcp',cat:'auto',area:tr('Ferramentas','Tooling'),title:'Dungeon Alchemist MCP',
    copy:tr('Integrei comandos em linguagem natural a um editor de mapas. O sistema relê o arquivo depois de salvar e verifica se a cena corresponde ao pedido.','I connected natural-language commands to a map editor. After saving, the tool reads the file back and checks the scene against the request.'),
-   stack:'Python · C# · MCP',tone:'#e9c9af',diagram:['MCP Server','Prompt → Python → C# → Map'],links:[[tr('Vídeo de 68 s','68s demo'),'https://drive.google.com/file/d/1XWy5Qg8_aGuIpLukzWZnooe488D5ud2G/view'],[details,tech('#dungeon-alchemist-mcp')]]}
+   stack:'Python · C# · MCP',tone:'#e9c9af',diagram:['MCP Server','Prompt → Python → C# → Map'],links:[[tr('Vídeo de 68 s','68s demo'),'https://drive.google.com/file/d/1XWy5Qg8_aGuIpLukzWZnooe488D5ud2G/view'],[details,tech('#dungeon-alchemist-mcp')]]},
+  {id:'hope-alivios',cat:'web',area:tr('Saúde','Healthcare'),title:'Hope Fisioterapia',
+   copy:tr('Organizei os tratamentos, as informações de atendimento e o caminho até o agendamento em um site pensado para quem busca fisioterapia pelo celular.','A mobile-friendly physiotherapy site where visitors can compare treatments, find practice information and request an appointment.'),
+   stack:'Next.js · TypeScript',img:'hope.jpg',tone:'#dad3c9',links:[[demo,'https://hopefisioterapia.netlify.app/']]},
+  {id:'wilton-bjj',cat:'web',area:tr('Esportes','Sports'),title:'Wilton BJJ',
+   copy:tr('Uma página bilíngue apresenta a trajetória de um professor de jiu-jítsu e facilita o contato de alunos interessados em aulas.','A bilingual website that introduces a jiu-jitsu instructor and helps prospective students get in touch about classes.'),
+   stack:'Web · PT / EN',img:'wilton.jpg',tone:'#cfcabc',links:[[demo,'https://portfolio-wilton.netlify.app/']]}
 ];
 const dialog=$('dialog');
 const enlargedImage=new Image();

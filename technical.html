@@ -976,6 +976,32 @@
       .nav-inner { min-height: 52px; flex-wrap: wrap; padding-block: 8px; gap: 6px; }
       .seg-btn { padding: 0 8px; }
     }
+    /* Same identity as the home page: paper, ink and one red. Tokens for charts stay in marca/. */
+    @font-face{font-family:Bricolage;src:url(assets/fonts/bricolage-grotesque.woff2);font-weight:200 800;font-display:swap}
+    @font-face{font-family:DM;src:url(assets/fonts/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+    :root[data-theme]{
+      --fonte:DM,sans-serif;--fonte-mono:Consolas,"DejaVu Sans Mono",monospace;
+      --canvas:#f7f5ee;--outspace:#e6e5da;--surface:#fdfcf8;--surface-2:#f1efe6;--border:#dcdbd0;--border-strong:#c0bfb3;
+      --grid:#e4e3d9;--axis:#a9a99d;--mark-muted:#cfcec3;--ink:#1b1d1a;--ink-2:#4b4d46;--ink-3:#62645b;
+      --acento:#fa4926;--acento-ink:#b93112;--acento-wash:#fbe5dc;
+      --t-pagina:24px;--t-kpi:30px;--t-titulo:17px;--t-corpo:16px;--t-rotulo:14px;
+    }
+    :root[data-theme="dark"]{
+      --canvas:#181a18;--outspace:#121411;--surface:#20231f;--surface-2:#282b27;--border:#383b36;--border-strong:#53574f;
+      --grid:#30332e;--axis:#6d7168;--mark-muted:#4d514a;--ink:#f6f2e9;--ink-2:#cfd0c7;--ink-3:#a9aca2;
+      --acento:#ff623e;--acento-ink:#ff8a6c;--acento-wash:#43281f;
+    }
+    .hero-copy h1,.section-title,.chart-finding,.card-title,.ledger-title,.brand,.fact-val{font-family:Bricolage,sans-serif;letter-spacing:-.03em}
+    .hero-copy h1{font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.02;letter-spacing:-.045em}
+    .section-title{font-size:clamp(28px,2.8vw,38px)}
+    .project-card .card-title{font-size:22px}
+    .site-header,.site-footer{background:var(--canvas)}
+    .seg-group{padding:3px;background:transparent}
+    .btn{height:42px}
+    .btn-primary,.btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+    .brand-mark{border-radius:0;width:8px;height:8px}
+    .chip{border-color:transparent;padding:4px 9px}
+    .card-body{gap:var(--e-4)}
   </style>
 </head>
 <body class="lang-pt">
@@ -1022,7 +1048,7 @@
             Analista de dados, Power BI e desenvolvedor Python focado em SQL, pipelines idempotentes, dashboards conferidos contra gabarito SQL e automação documental em produção.
           </p>
           <p class="hero-lead en">
-            Junior Data Analyst, Power BI and Python Automation Developer focused on SQL, idempotent pipelines, SQL-verified BI dashboards, and production document automation.
+            Data analyst working with Power BI and Python automation, focused on SQL, idempotent pipelines, SQL-verified BI dashboards, and production document automation.
           </p>
 
           <p class="hero-meta pt">
@@ -1265,7 +1291,7 @@
 
           <div class="bar-list" id="test-bar-list" role="group" aria-label="Distribuição dos 698 testes em código aberto">
             <button type="button" class="bar-row" data-bar-id="painel-sst" data-count="307" aria-pressed="false">
-              <span class="bar-name">Painel de Certificações SST</span>
+              <span class="bar-name"><span class="pt">Painel de Certificações SST</span><span class="en">Safety certifications</span></span>
               <span class="bar-track"><span class="bar-fill" style="width:100.0%;"></span></span>
               <span class="bar-val num">307</span>
             </button>
@@ -1275,17 +1301,17 @@
               <span class="bar-val num">132</span>
             </button>
             <button type="button" class="bar-row" data-bar-id="radar-vagas" data-count="107" aria-pressed="false">
-              <span class="bar-name">Radar de Vagas de Dados e TI</span>
+              <span class="bar-name"><span class="pt">Radar de Vagas de Dados e TI</span><span class="en">Data jobs radar</span></span>
               <span class="bar-track"><span class="bar-fill" style="width:34.9%;"></span></span>
               <span class="bar-val num">107</span>
             </button>
             <button type="button" class="bar-row" data-bar-id="ecommerce" data-count="89" aria-pressed="false">
-              <span class="bar-name">E-Commerce e Macro BI (Olist)</span>
+              <span class="bar-name"><span class="pt">E-Commerce e Macro BI (Olist)</span><span class="en">E-commerce and macro BI (Olist)</span></span>
               <span class="bar-track"><span class="bar-fill" style="width:29.0%;"></span></span>
               <span class="bar-val num">89</span>
             </button>
             <button type="button" class="bar-row" data-bar-id="estresse-jss" data-count="55" aria-pressed="false">
-              <span class="bar-name">Job Stress Scale (LGPD)</span>
+              <span class="bar-name"><span class="pt">Job Stress Scale (LGPD)</span><span class="en">Workplace stress (Job Stress Scale)</span></span>
               <span class="bar-track"><span class="bar-fill" style="width:17.9%;"></span></span>
               <span class="bar-val num">55</span>
             </button>
@@ -1370,7 +1396,7 @@
                 <span class="en">Real GMV R$&nbsp;15.96M (IPCA Oct/18 · +135.9% YoY) · 93.23% on-time SLA · average rating 4.29 on time, 2.27 late · 13 data-quality rules (6,420 anomalies)</span>
               </div>
               <div class="tag-row">
-                <span class="tag">Power BI (PBIP)</span><span class="tag">DAX (107)</span><span class="tag">SQL</span><span class="tag">Python / pandas</span><span class="tag">APIs BCB e IBGE</span>
+                <span class="tag">Power BI (PBIP)</span><span class="tag">DAX (107)</span><span class="tag">SQL</span><span class="tag">Python / pandas</span><span class="tag"><span class="pt">APIs BCB e IBGE</span><span class="en">BCB and IBGE APIs</span></span>
               </div>
               <div class="action-row">
                 <a class="link-inline" href="https://balchuna.github.io/painel-ecommerce-macro-br/" target="_blank" rel="noopener">
@@ -1378,7 +1404,7 @@
                   <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11V9.5"/></svg>
                 </a>
                 <a class="link-inline" href="https://github.com/Balchuna/painel-ecommerce-macro-br" target="_blank" rel="noopener">
-                  <span>GitHub e PBIP</span>
+                  <span><span class="pt">GitHub e PBIP</span><span class="en">GitHub and PBIP</span></span>
                   <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11L11 5M6.5 5H11V9.5"/></svg>
                 </a>
               </div>
@@ -1391,29 +1417,29 @@
               <div class="svg-diagram-wrap">
                 <svg class="svg-diagram" viewBox="0 0 420 236" role="img" aria-label="Diagrama de arquitetura do sistema IDEA Central: planilhas RH, validação de registros, banco SQLite de 10 tabelas com SQLAlchemy e Alembic, bot Telegram em Node.js e emissão em lote de PDF com hash SHA-256">
                   <rect x="16" y="14" width="176" height="44" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                  <text x="28" y="33" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Planilhas RH (CSV / Excel)</text>
-                  <text x="28" y="49" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">172 cadastros · 1.417 registros</text>
+                  <text class="pt" x="28" y="33" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Planilhas RH (CSV / Excel)</text><text class="en" x="28" y="33" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">HR spreadsheets (CSV / Excel)</text>
+                  <text class="pt" x="28" y="49" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">172 cadastros · 1.417 registros</text><text class="en" x="28" y="49" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">172 workers · 1,417 records</text>
 
                   <path d="M192 36 H222" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="222,32 230,36 222,40" fill="var(--axis)"/>
 
                   <rect x="230" y="14" width="174" height="44" rx="6" fill="var(--acento-wash)" stroke="var(--acento)" stroke-width="1.2"/>
-                  <text x="242" y="33" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Validação por registro</text>
-                  <text x="242" y="49" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12/172 incompletos bloqueados</text>
+                  <text class="pt" x="242" y="33" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Validação por registro</text><text class="en" x="242" y="33" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Record-level checks</text>
+                  <text class="pt" x="242" y="49" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12/172 incompletos bloqueados</text><text class="en" x="242" y="49" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12 of 172 incomplete, blocked</text>
 
                   <path d="M317 58 V82 H210 V94" fill="none" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="206,94 210,102 214,94" fill="var(--axis)"/>
 
                   <rect x="16" y="102" width="388" height="48" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                  <text x="28" y="122" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">PySide6 Desktop + Bot Telegram (Node.js / JSON v1.0)</text>
-                  <text x="28" y="139" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">SQLite / SQLAlchemy · 10 tabelas · Alembic · v1 em PostgreSQL/Supabase</text>
+                  <text class="pt" x="28" y="122" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">PySide6 Desktop + Bot Telegram (Node.js / JSON v1.0)</text><text class="en" x="28" y="122" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">PySide6 desktop + Telegram bot (Node.js / JSON v1.0)</text>
+                  <text class="pt" x="28" y="139" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">SQLite / SQLAlchemy · 10 tabelas · Alembic · v1 em PostgreSQL/Supabase</text><text class="en" x="28" y="139" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">SQLite / SQLAlchemy · 10 tables · Alembic · v1 on PostgreSQL/Supabase</text>
 
                   <path d="M210 150 V172" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="206,172 210,180 214,172" fill="var(--axis)"/>
 
                   <rect x="16" y="180" width="388" height="44" rx="6" fill="var(--surface)" stroke="var(--acento)" stroke-width="1.2"/>
-                  <text x="28" y="199" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Emissão em lote Word/PPTX para PDF · SHA-256</text>
-                  <text x="28" y="215" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">100 docs/pessoa em 88 emissões (1 erro) · trilha de auditoria · 301 pytest</text>
+                  <text class="pt" x="28" y="199" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Emissão em lote Word/PPTX para PDF · SHA-256</text><text class="en" x="28" y="199" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Batch Word/PPTX to PDF · SHA-256</text>
+                  <text class="pt" x="28" y="215" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">100 docs/pessoa em 88 emissões (1 erro) · trilha de auditoria · 301 pytest</text><text class="en" x="28" y="215" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">100 docs/worker in 88 runs (1 error) · audit trail · 301 pytest</text>
                 </svg>
               </div>
             </div>
@@ -1454,31 +1480,31 @@
               <div class="svg-diagram-wrap">
                 <svg class="svg-diagram" viewBox="0 0 420 236" role="img" aria-label="Diagrama da ponte HTTP C# e servidor MCP para Dungeon-Alchemist: prompt em linguagem natural, servidor MCP, biblioteca Python de 2.800 linhas com executor idempotente, plugin C# com 26 comandos HTTP locais e 12 verificações pós-gravação">
                   <rect x="16" y="14" width="388" height="42" rx="6" fill="var(--acento-wash)" stroke="var(--acento)" stroke-width="1.2"/>
-                  <text x="28" y="32" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Prompt em PT ou EN · Agente IA via Servidor MCP / CLI</text>
-                  <text x="28" y="47" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">Tradução determinística para especificação e plano estruturado</text>
+                  <text class="pt" x="28" y="32" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Prompt em PT ou EN · Agente IA via Servidor MCP / CLI</text><text class="en" x="28" y="32" fill="var(--acento-ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Prompt in PT or EN · AI agent over MCP server / CLI</text>
+                  <text class="pt" x="28" y="47" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">Tradução determinística para especificação e plano estruturado</text><text class="en" x="28" y="47" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">Deterministic translation into a spec and a structured plan</text>
 
                   <path d="M210 56 V74" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="206,74 210,82 214,74" fill="var(--axis)"/>
 
                   <rect x="16" y="82" width="388" height="44" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                  <text x="28" y="101" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Biblioteca Python stdlib (2.800+ linhas)</text>
-                  <text x="28" y="117" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Executor idempotente · backup automático · checkpoints · diário de auditoria</text>
+                  <text class="pt" x="28" y="101" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Biblioteca Python stdlib (2.800+ linhas)</text><text class="en" x="28" y="101" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Python stdlib library (2,800+ lines)</text>
+                  <text class="pt" x="28" y="117" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Executor idempotente · backup automático · checkpoints · diário de auditoria</text><text class="en" x="28" y="117" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Idempotent runner · automatic backup · checkpoints · audit log</text>
 
                   <path d="M210 126 V144" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="206,144 210,152 214,144" fill="var(--axis)"/>
 
                   <rect x="16" y="152" width="186" height="68" rx="6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2"/>
-                  <text x="28" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Plugin C# local</text>
-                  <text x="28" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">26 comandos HTTP internos</text>
-                  <text x="28" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Host desktop sem API pública</text>
+                  <text class="pt" x="28" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Plugin C# local</text><text class="en" x="28" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Local C# plugin</text>
+                  <text class="pt" x="28" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">26 comandos HTTP internos</text><text class="en" x="28" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">26 internal HTTP commands</text>
+                  <text class="pt" x="28" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Host desktop sem API pública</text><text class="en" x="28" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Desktop host, no public API</text>
 
                   <path d="M202 186 H224" stroke="var(--axis)" stroke-width="1.5"/>
                   <polygon points="224,182 232,186 224,190" fill="var(--axis)"/>
 
                   <rect x="232" y="152" width="172" height="68" rx="6" fill="var(--surface)" stroke="var(--acento)" stroke-width="1.2"/>
-                  <text x="244" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Releitura e auditoria</text>
-                  <text x="244" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12 verificações pós-gravação</text>
-                  <text x="244" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Validação determinística</text>
+                  <text class="pt" x="244" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Releitura e auditoria</text><text class="en" x="244" y="173" fill="var(--ink)" font-size="12" font-weight="600" font-family="var(--fonte)">Read-back and audit</text>
+                  <text class="pt" x="244" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12 verificações pós-gravação</text><text class="en" x="244" y="191" fill="var(--ink-2)" font-size="10.5" font-family="var(--fonte)">12 checks after saving</text>
+                  <text class="pt" x="244" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Validação determinística</text><text class="en" x="244" y="207" fill="var(--ink-3)" font-size="10.5" font-family="var(--fonte)">Deterministic validation</text>
                 </svg>
               </div>
             </div>
@@ -1503,7 +1529,7 @@
                 <span class="en">26 local HTTP commands · 2,800+ LOC zero-dependency Python · 12 automated verification checks · CLI and MCP server</span>
               </div>
               <div class="tag-row">
-                <span class="tag">C#</span><span class="tag">Python</span><span class="tag">HTTP Bridge</span><span class="tag">MCP Server</span><span class="tag">IA Aplicada</span>
+                <span class="tag">C#</span><span class="tag">Python</span><span class="tag">HTTP Bridge</span><span class="tag">MCP Server</span><span class="tag"><span class="pt">IA Aplicada</span><span class="en">Applied AI</span></span>
               </div>
               <div class="action-row">
                 <a class="link-inline" href="https://drive.google.com/file/d/1XWy5Qg8_aGuIpLukzWZnooe488D5ud2G/view" target="_blank" rel="noopener">
@@ -1535,7 +1561,7 @@
               <h3 class="card-title"><span class="pt">Radar de Vagas de Dados e TI</span><span class="en">Tech and Data Job Market Radar</span></h3>
               <p class="card-desc pt">Coletor semanal no GitHub Actions consultando APIs públicas (Greenhouse, Lever e Ashby em 31 empresas, ToS e 1 req/s verificados) com UPSERT idempotente em SQLite, 65 skills auditadas, análises em SQL e página Chart.js.</p>
               <p class="card-desc en">Weekly GitHub Actions collector querying public Greenhouse, Lever, and Ashby APIs (31 companies, ToS and 1 req/s verified) with idempotent SQLite UPSERTs, 65 audited skills, SQL analytics, and Chart.js reporting.</p>
-              <div class="proof-box num">16/11/2026: 1.478 vagas ativas BR/LatAm · 91 de dados (Python 78,0%, SQL 76,9%)</div>
+              <div class="proof-box num"><span class="pt">21/12/2026: 1.139 vagas abertas BR/LatAm · 80 de dados (Python 75,0%, SQL 73,8%)</span><span class="en">21 Dec 2026: 1,139 open postings in Brazil and LatAm · 80 in data (Python 75.0%, SQL 73.8%)</span></div>
               <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span><span class="tag">Chart.js</span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://balchuna.github.io/radar-vagas-dados/" target="_blank" rel="noopener">
@@ -1567,7 +1593,7 @@
               <h3 class="card-title"><span class="pt">Painel de Certificações SST (Power BI e gabarito SQL)</span><span class="en">OHS Certifications Dashboard (Power BI verified by SQL)</span></h3>
               <p class="card-desc pt">Relatório Power BI (PBIP gerado por script Python) de 4 páginas sobre obra sintética de 150 trabalhadores: tratamento no Power Query, modelo estrela (7 relações) e 27 medidas DAX conferidas por testes que abrem Excel e Power BI Desktop contra SQLite e pandas.</p>
               <p class="card-desc en">4-page Power BI report (script-generated PBIP) for a synthetic 150-worker construction site: Power Query ETL, star schema (7 relationships), and 27 DAX measures verified by tests opening Excel and Power BI Desktop against SQLite and pandas.</p>
-              <div class="proof-box num">138 ativos · 63 irregulares · 86,4% de conformidade · agenda 30/60/90 dias</div>
+              <div class="proof-box num"><span class="pt">138 ativos · 63 irregulares · 86,4% de conformidade · agenda 30/60/90 dias</span><span class="en">138 active · 63 non-compliant · 86.4% compliance · 30/60/90-day schedule</span></div>
               <div class="tag-row"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">DAX (27)</span><span class="tag">SQLite</span><span class="tag">Python</span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://github.com/Balchuna/painel-certificacoes-sst" target="_blank" rel="noopener">
@@ -1596,7 +1622,7 @@
               <h3 class="card-title"><span class="pt">Estresse no Trabalho por Setor (Job Stress Scale)</span><span class="en">Workplace Stress by Department (Job Stress Scale)</span></h3>
               <p class="card-desc pt">Pipeline analítico unindo Psicologia e estatística (Alves et al., 2004; Aguiar et al., 2010): descarta PII já na leitura, impõe k-anonimato (k>=5 por setor), calcula quadrantes de Karasek (26% alta exigência), alfa de Cronbach (0,80 a 0,87) e teste Mann-Whitney.</p>
               <p class="card-desc en">People analytics pipeline combining Psychology and statistics: strips PII on read, enforces k>=5 department grouping, computes Karasek quadrants (26% high strain), Cronbach's alpha (0.80 to 0.87), Mann-Whitney U with effect size, and HTML reports.</p>
-              <div class="proof-box num">130 respondentes · 2 unidades · Cronbach 0,80–0,87 · Mann-Whitney p=0,0002 (r=0,39)</div>
+              <div class="proof-box num"><span class="pt">130 respondentes · 2 unidades · Cronbach 0,80–0,87 · Mann-Whitney p=0,0002 (r=0,39)</span><span class="en">130 respondents · 2 sites · Cronbach 0.80 to 0.87 · Mann-Whitney p=0.0002 (r=0.39)</span></div>
               <div class="tag-row"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SciPy</span><span class="tag">LGPD / k>=5</span><span class="tag">HTML Report</span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://github.com/Balchuna/estresse-trabalho-jss" target="_blank" rel="noopener">
@@ -1624,7 +1650,7 @@
               <h3 class="card-title"><span class="pt">Eva Flights: integração multiprovedor de APIs</span><span class="en">Eva Flights: multi-provider fare aggregator</span></h3>
               <p class="card-desc pt">Aplicação full-stack (Node.js/Express e React/Vite) que unifica 4 APIs de passagens com normalizadores testados por provedor, trava prévia de quota mensal (100 chamadas), timeout de 12s com fallback gracioso e deduplicação.</p>
               <p class="card-desc en">Full-stack Node.js/Express and React/Vite fare aggregator unifying 4 flight APIs with tested per-provider normalizers, pre-request monthly quota locks (100 calls/mo), 12s timeouts with graceful fallback, and deduplication.</p>
-              <div class="proof-box num">4 provedores · trava 100 chamadas/mês · CI Ubuntu (Node 22/24) e Windows</div>
+              <div class="proof-box num"><span class="pt">4 provedores · trava 100 chamadas/mês · CI Ubuntu (Node 22/24) e Windows</span><span class="en">4 providers · 100 calls/month cap · CI on Ubuntu (Node 22/24) and Windows</span></div>
               <div class="tag-row"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">node:test</span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://github.com/Balchuna/eva-flights" target="_blank" rel="noopener">
@@ -1652,8 +1678,8 @@
               <h3 class="card-title"><span class="pt">Hope Alívios Terapêuticos: site institucional</span><span class="en">Hope Physiotherapy: production clinic website</span></h3>
               <p class="card-desc pt">Site institucional em produção para clínica de fisioterapia (9 rotas) com SEO local verificado no Google Search Console, acessibilidade reforçada para público idoso e fluxo de agendamento estruturado para WhatsApp.</p>
               <p class="card-desc en">Live 9-route clinic website built with Next.js 16, TypeScript, and Tailwind v4 featuring verified Google Search Console local SEO, senior-friendly accessibility, and structured WhatsApp booking conversion.</p>
-              <div class="proof-box num">9 rotas · Lighthouse 100 em acessibilidade, boas práticas e SEO · entrega ponta a ponta</div>
-              <div class="tag-row"><span class="tag">Next.js 16</span><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">Tailwind v4</span><span class="tag">SEO local</span></div>
+              <div class="proof-box num"><span class="pt">9 rotas · Lighthouse 100 em acessibilidade, boas práticas e SEO · entrega ponta a ponta</span><span class="en">9 routes · Lighthouse 100 in accessibility, best practices and SEO · end-to-end delivery</span></div>
+              <div class="tag-row"><span class="tag">Next.js 16</span><span class="tag">TypeScript</span><span class="tag">React 19</span><span class="tag">Tailwind v4</span><span class="tag"><span class="pt">SEO local</span><span class="en">Local SEO</span></span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://hopefisioterapia.netlify.app" target="_blank" rel="noopener">
                   <span class="pt">Abrir site ao vivo</span><span class="en">Open live site</span>
@@ -1665,8 +1691,8 @@
 
           <!-- 9. Wilton Alves BJJ -->
           <article id="wilton-bjj" class="project-card" data-cats="web" data-search="html5 css3 javascript landing page bilingue jiu-jitsu web">
-            <button type="button" class="project-thumb-btn" data-lightbox-src="assets/img/wilton.png" data-lightbox-title-pt="Wilton Alves Jiu-Jitsu · landing page bilíngue PT/EN" data-lightbox-title-en="Wilton Alves BJJ · bilingual PT/EN landing page">
-              <img src="assets/img/wilton.png" alt="Landing page bilíngue de Wilton Alves Jiu-Jitsu" loading="lazy" />
+            <button type="button" class="project-thumb-btn" data-lightbox-src="assets/img/wilton.jpg" data-lightbox-title-pt="Wilton Alves Jiu-Jitsu · landing page bilíngue PT/EN" data-lightbox-title-en="Wilton Alves BJJ · bilingual PT/EN landing page">
+              <img src="assets/img/wilton.jpg" alt="Landing page bilíngue de Wilton Alves Jiu-Jitsu" loading="lazy" />
               <span class="zoom-hint">
                 <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg>
                 <span class="pt">Ampliar</span><span class="en">Expand</span>
@@ -1679,8 +1705,8 @@
               <h3 class="card-title"><span class="pt">Wilton Alves Jiu-Jitsu: landing page bilíngue</span><span class="en">Wilton Alves BJJ: bilingual landing page</span></h3>
               <p class="card-desc pt">Landing page responsiva e bilíngue (PT/EN) mobile-first, construída para marca pessoal de professor faixa-preta com foco em identidade visual e conversão direta via WhatsApp e Instagram.</p>
               <p class="card-desc en">Mobile-first bilingual (PT/EN) personal-brand landing page for a Jiu-Jitsu black belt instructor focused on visual identity and direct WhatsApp and Instagram lead conversion.</p>
-              <div class="proof-box">Mobile-first · alternância PT/EN · carregamento instantâneo</div>
-              <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">UI Design</span><span class="tag">Bilíngue</span></div>
+              <div class="proof-box"><span class="pt">Mobile-first · alternância PT/EN</span><span class="en">Mobile-first · PT/EN switch</span></div>
+              <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">UI Design</span><span class="tag"><span class="pt">Bilíngue</span><span class="en">Bilingual</span></span></div>
               <div class="action-row">
                 <a class="link-inline" href="https://portfolio-wilton.netlify.app/" target="_blank" rel="noopener">
                   <span class="pt">Abrir site ao vivo</span><span class="en">Open live site</span>
@@ -1723,17 +1749,17 @@
           <div class="stack-pane" data-stack-pane="dados">
             <ul class="ledger-list">
               <li>
-                <strong>Power BI e Excel</strong>
+                <strong><span class="pt">Power BI e Excel</span><span class="en">Power BI and Excel</span></strong>
                 <span class="pt">Power Query (M), modelagem estrela, DAX, Time Intelligence, PBIP, publicação e RLS no Power BI Service; Excel avançado (PROCV, Tabelas Dinâmicas, validação e matrizes farol).</span>
                 <span class="en">Power Query (M), star schema, DAX, Time Intelligence, PBIP, Power BI Service publishing and RLS; advanced Excel (VLOOKUP, Pivot Tables, data validation, traffic-light matrices).</span>
               </li>
               <li>
-                <strong>SQL e bancos relacionais</strong>
+                <strong><span class="pt">SQL e bancos relacionais</span><span class="en">SQL and relational databases</span></strong>
                 <span class="pt">PostgreSQL/Supabase e SQLite (chaves, índices, views, triggers, RLS, UPSERT, SQLAlchemy, Alembic), com portabilidade ANSI validada para SQL Server (T-SQL) e MySQL 8.</span>
                 <span class="en">PostgreSQL/Supabase and SQLite (keys, indexes, views, triggers, RLS, UPSERT, SQLAlchemy, Alembic), with validated ANSI portability to SQL Server (T-SQL) and MySQL 8.</span>
               </li>
               <li>
-                <strong>Python analítico e qualidade de dados</strong>
+                <strong><span class="pt">Python analítico e qualidade de dados</span><span class="en">Analytical Python and data quality</span></strong>
                 <span class="pt">pandas, SciPy, PyMuPDF, Chart.js, estatística descritiva, alfa de Cronbach, teste Mann-Whitney, auditoria cadastral e anonimização LGPD (k>=5).</span>
                 <span class="en">pandas, SciPy, PyMuPDF, Chart.js, descriptive statistics, Cronbach's alpha, Mann-Whitney U, data auditing, and LGPD anonymization (k>=5).</span>
               </li>
@@ -1743,17 +1769,17 @@
           <div class="stack-pane" data-stack-pane="eng" hidden>
             <ul class="ledger-list">
               <li>
-                <strong>APIs REST e automação</strong>
+                <strong><span class="pt">APIs REST e automação</span><span class="en">REST APIs and automation</span></strong>
                 <span class="pt">Integração HTTP/JSON, paginação, rate limit, controle de quota, timeout com fallback gracioso, Node.js/Express, Telegram Bot API, C# (ponte HTTP local) e geração em lote Word/PPTX para PDF.</span>
                 <span class="en">HTTP/JSON integrations, pagination, rate limiting, quota guards, timeout fallbacks, Node.js/Express, Telegram Bot API, C# local HTTP bridge, and batch Word/PPTX-to-PDF pipelines.</span>
               </li>
               <li>
-                <strong>Web e frontend</strong>
+                <strong><span class="pt">Web e frontend</span><span class="en">Web and frontend</span></strong>
                 <span class="pt">TypeScript, JavaScript, React 19, Next.js 16 (App Router, geração estática, CSP estrita com hashes SRI), Tailwind CSS v4, acessibilidade e SEO técnico.</span>
                 <span class="en">TypeScript, JavaScript, React 19, Next.js 16 (App Router, static builds, strict CSP with SRI hashes), Tailwind CSS v4, accessibility, and technical SEO.</span>
               </li>
               <li>
-                <strong>Testes e entrega contínua</strong>
+                <strong><span class="pt">Testes e entrega contínua</span><span class="en">Testing and continuous delivery</span></strong>
                 <span class="pt">pytest, <code>node:test</code>, Playwright, Git, GitHub Actions (CI multi-OS Ubuntu/Windows e cron semanal) e empacotamento validado em Windows Sandbox.</span>
                 <span class="en">pytest, <code>node:test</code>, Playwright, Git, GitHub Actions (multi-OS Ubuntu/Windows CI and weekly cron), and installers verified in Windows Sandbox.</span>
               </li>
@@ -1763,17 +1789,17 @@
           <div class="stack-pane" data-stack-pane="suporte" hidden>
             <ul class="ledger-list">
               <li>
-                <strong>Suporte técnico, atendimento e compliance</strong>
+                <strong><span class="pt">Suporte técnico, atendimento e compliance</span><span class="en">Technical support, customer service and compliance</span></strong>
                 <span class="pt">Atendimento de alto volume (100+ ligações/dia no SAS-Seconci e ~100/dia na A.B.P.), auditoria documental SST desde 01/2022 (SBC Segurança), troubleshooting com SQL/logs, documentação (FAQ/KB) e prontidão HIPAA/LGPD.</span>
                 <span class="en">High-volume support (100+ daily hospital calls at SAS-Seconci, ~100/day at A.B.P.), OHS compliance auditing since 01/2022 (SBC Segurança), SQL/log troubleshooting, technical KB writing, and HIPAA/LGPD readiness.</span>
               </li>
               <li>
-                <strong>ITSM e CRM (prática em ambiente sandbox)</strong>
+                <strong><span class="pt">ITSM e CRM (prática em ambiente sandbox)</span><span class="en">ITSM and CRM (sandbox practice)</span></strong>
                 <span class="pt">Zendesk, Jira Service Management e HubSpot: abertura e triagem de tickets, macros, acompanhamento de SLAs e organização de base de conhecimento.</span>
                 <span class="en">Zendesk, Jira Service Management, and HubSpot: ticket triage, macros, SLA tracking, and knowledge-base workflows.</span>
               </li>
               <li>
-                <strong>IA aplicada e engenharia assistida</strong>
+                <strong><span class="pt">IA aplicada e engenharia assistida</span><span class="en">Applied AI and assisted engineering</span></strong>
                 <span class="pt">Claude Code (cursos da Anthropic concluídos), Codex, OpenCode, servidores MCP customizados e fluxos multiagente com verificação determinística por testes.</span>
                 <span class="en">Claude Code (Anthropic courses completed), Codex, OpenCode, custom MCP servers, and multi-agent workflows gated by deterministic automated tests.</span>
               </li>

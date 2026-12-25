@@ -27,13 +27,13 @@ nav{gap:clamp(22px,3.1vw,55px);margin-left:auto}
 .lang a:not([aria-current]){color:var(--dim);font-weight:450}
 .lang a[aria-current]{box-shadow:0 2px var(--accent)}
 #theme{padding:8px;margin-right:-8px}
-.hero{padding:clamp(54px,5.2vw,84px) 0 clamp(56px,5.4vw,89px);position:relative;justify-content:space-between}
-.intro{width:45%;z-index:1}
+.hero{padding:clamp(34px,3.4vw,56px) 0 clamp(40px,4vw,64px);position:relative;justify-content:space-between}
+.intro{width:43%;z-index:1}
 .micro,.meta,.tag{font:500 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.095em}
 .availability{display:flex;align-items:center;gap:11px;font-weight:bold}
 .availability:before{content:'';border-radius:50%;background:var(--accent);width:9px;height:9px}
 h1,h2,h3{font-family:Bricolage,sans-serif;font-weight:650;letter-spacing:-.043em;line-height:1.03}
-h1{font-size:clamp(64px,8.5vw,128px);letter-spacing:-.055em;font-weight:700;line-height:.88;margin:28px 0 26px -.048em}
+h1{font-size:clamp(60px,7.6vw,116px);letter-spacing:-.055em;font-weight:700;line-height:.88;margin:28px 0 26px -.048em}
 h1 span{color:var(--accent)}
 .role{font-size:clamp(18px,1.68vw,26px);line-height:1.24;font-weight:650;letter-spacing:-.037em}
 .bio{font-size:clamp(16px,1.23vw,19px);color:var(--dim);max-width:26em;margin-top:13px;line-height:1.53;font-weight:450}
@@ -42,9 +42,10 @@ h1 span{color:var(--accent)}
 .primary span:last-child{font-size:21px;line-height:18px}
 .primary:hover,.visit:hover{color:#161714;background:var(--accent)}
 .social svg{width:24px;height:24px}
-figure{width:55%;margin-right:-1.3%}
-canvas{display:block;width:100%;height:auto}
-figcaption{color:var(--dim);margin:0 5%;font-size:11px!important}
+figure{width:56%;margin-right:-1.3%}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+figcaption a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);white-space:nowrap}
+figcaption{color:var(--dim);margin:6px 2% 0;gap:18px;min-height:36px;text-transform:none!important;letter-spacing:0!important;font-size:12px!important}
 main>section+section,footer{border-top:1px solid var(--line);padding:54px 0 74px}
 h2{font-size:clamp(35px,3.4vw,52px)}
 .section-head{gap:25px;flex-wrap:wrap;margin-bottom:36px}
@@ -82,12 +83,12 @@ dialog::backdrop{background:#121210cf}
 dialog img{display:block;max-width:92vw}
 dialog button{position:fixed;top:10px;right:14px;width:44px;height:44px;background:var(--fg);color:var(--bg);font-size:26px;border-radius:50%}
 @media(max-width:1050px){
- body{width:90%}.bio{max-width:94%}.micro,figcaption{letter-spacing:.035em}figcaption{font-size:11px!important}.section-head{gap:18px}.filters{font-size:14px}.role{font-size:18px}
+ body{width:90%}.bio{max-width:94%}.micro,figcaption{letter-spacing:.035em}.section-head{gap:18px}.filters{font-size:14px}.role{font-size:18px}
 }
 @media(max-width:780px){
  body{width:88%}header{height:70px;font-size:14px}.logo img{width:39px;height:auto}.logo:after{height:5px;width:5px}
  .hero{display:block;padding:40px 0 32px}.intro{width:100%}h1{font-size:clamp(60px,16.9vw,99px);margin:22px 0}.bio{max-width:28em}
- figure{width:100%;max-width:550px;margin:18px auto 0}.actions{margin-top:22px}figcaption{margin:0 2%;font-size:11px!important;flex-wrap:wrap;gap:6px 12px}
+ figure{width:100%;max-width:550px;margin:18px auto 0}.actions{margin-top:22px}figcaption{margin:4px 0 0;align-items:flex-start}
  .info,#projects-grid{grid-template-columns:1fr;gap:26px}#projects-grid{row-gap:44px}
  main>section+section{padding:36px 0 48px}.filters{width:100%;justify-content:space-between;gap:8px}.section-head{margin-bottom:24px}
  .options{gap:14px}.lang{gap:6px}.art img{width:88%;margin-top:7%}.diagram{font-size:2.6vw}.diagram strong{font-size:7vw}
